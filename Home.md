@@ -28,3 +28,10 @@ int main(int argc, char **argv)
   /* Command line arguments */
   if(argc>1) ArgumentControl(argc,argv);
 ```
+Most main functions rely on:
+
+* Table, a structure of Parameter_Table type. 
+* Time, a structure of Time_Control type. 
+* Time_Dependence, a structure of Time_Dependence_Control type. 
+
+The definition of these structure is given in the super-super-header file, MODEL.h. 
