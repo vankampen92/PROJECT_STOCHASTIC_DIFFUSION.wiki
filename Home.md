@@ -1,6 +1,6 @@
 # Main code example (main.c)
 
-First, I will explain the general structure of a my main.c files. Starting from the beginning of the main.c file, I will copy-paste lines of code and explain them line per line.   
+First, I will explain the general structure of my main.c files. Starting from the beginning of the main.c file, I will copy-paste lines of code and explain them line per line. Hyper links will develop further and give more details on every aspect of the code. 
 
 ```
 #include <Include/MODEL.h>
@@ -36,4 +36,4 @@ Most main functions rely on:
 * Time, a structure of Time_Control type. 
 * Time_Dependence, a structure of Time_Dependence_Control type. 
 
-The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls the whole project and includes in turn other files, which are again in turn including other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this `Parameter_Type` type is given as a C structure in the usual way.   
+The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls the whole project and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this `Parameter_Type` type is given as a C structure in the usual way.   
