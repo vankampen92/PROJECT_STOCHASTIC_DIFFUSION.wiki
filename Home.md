@@ -1,5 +1,7 @@
 # Main code example (main.c)
 
+First, I will explain the general structure of a my main.c files. Starting from the beginning of the main.c file, I will copy-paste lines of code and explain them line per line.   
+
 ```
 #include <Include/MODEL.h>
 
@@ -12,7 +14,7 @@ The first three lines are explained in order:
 * global.h defines global variables, this is, all model parameters able to be command line arguments. 
 * `gsl_rng * r` is a pointer to a GSL native structure used in the generation of random numbers.  
 
-There are usually comments (/* */) after these three lines.  Then, you will invariably find: 
+There are usually comments (/* */) after these three code lines.  After all that, you will invariably find the definition of a C main function in the usually way:
 
 ```
 int main(int argc, char **argv)
