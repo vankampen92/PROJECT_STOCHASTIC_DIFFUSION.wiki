@@ -8,14 +8,16 @@
 #/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 #
 # Note: If rather than using the recursive make at the project root directory, 
-# you compile only from here, compilation may fail when calling make. 
-# It means that you need to export these two environment variables:
+# you compile directly only from here, compilation may fail when calling make. 
+# You require to export first these two environment variables:
 #
 # . ~$ export PROJECT_DIR=${HOME}/PROJECT_AB-COVID19_MODEL/
 # . ~$ export CPGPLOT=${HOME}/CPGPLOT/
 #
 # Alternatively, you can also define these environmental variables here in
-# the make file:
+# the make file. But, if you do it, then the recursive makefile to generate
+# several executable files at the root directory will fail. 
+# 
 CPGPLOT=${HOME}/CPGPLOT/
 PROJECT_DIR=${HOME}/PROJECT_STOCHASTIC_DIFFUSION/
 INCLUDE_DIR=${HOME}/PROJECT_STOCHASTIC_DIFFUSION/Include/
