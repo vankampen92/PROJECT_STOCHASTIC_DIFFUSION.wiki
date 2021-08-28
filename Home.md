@@ -52,7 +52,7 @@ In any directory where there is a main function, there will be always the follow
 - default.c
 - report.c
 
-and only additional files containing functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c. Of course, when you list all the files from a directory, apart from the files listed above, you usually see the executable file (or files), some output files (*.dat or *.txt or *.tex), and sometimes object files (*.o). All object files are irrelevant, and, once the executable file has been built, can be deleted typing 
+and only additional files containing functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c. Of course, when you list all the files from a directory, apart from the files listed above, you usually see the executable file (or files), some output files (*.dat, *.txt, *.tex, *.png, *.pdf), and sometimes object files (*.o). All object files are irrelevant, and, once the executable file has been built, can be deleted typing 
 
 > .~$ make clean 
 
