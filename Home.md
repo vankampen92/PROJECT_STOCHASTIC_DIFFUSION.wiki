@@ -36,7 +36,7 @@ Most main functions rely on:
 * Time, a structure of Time_Control type. 
 * Time_Dependence, a structure of Time_Dependence_Control type. 
 
-The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls a whole bunch of project compilation/build parameters and, and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure. `P_ARG` is defined in the file global.h, and collects the pointer to the variable `Table` of type `Parameter_Table`. This pointer is then a global variable, which will be only used by the `ArgumentControl(...)` function. The rest of global variables defined in global.h may be used by any function, but, for a better organization of the code, I restrain myself from abusing of the possibility. As we will se, only functions called at the beginning of code execution such as    
+The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls a whole bunch of project compilation/build parameters and, and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure. `P_ARG` is defined in the file global.h, and collects the pointer to the variable `Table` of type `Parameter_Table`. This pointer is then a global variable, which will be only used by the `ArgumentControl(...)` function. 
 
 After all that, it comes the inclusion of file (default.c), which defines the default variables of command line parameters. Those parameters not defined at the command line will be left with these default values. 
 
@@ -58,4 +58,12 @@ and only additional files containing functions that are directly called in the m
 
 The reason for more than one executable file within the same directory is that the same code can be compiled in different ways by extensively using conditional compilation. This requires to define environment variables, all of them defined in the makefile file.  
 
+As mentioned, apart from `P_ARG`, there are other global variables defined in global.h, which may be used by any function, but, for a better organization of the code, I restrain myself from abusing of this possibility. As we will see, global variables will be used by functions called at the beginning of code execution, intended to set up every single execution, such as: 
 
+```c
+#include <include.Output_Variables.default.aux.c>
+  
+  P_A_R_A_M_E_T_E_R___T_A_B_L_E___A_L_L_O_C(   &Table );
+  P_A_R_A_M_E_T_E_R___T_A_B_L_E___U_P_L_O_A_D( &Table, Index_Output_Variables );
+  printf(" Parameter_Table structure has been correctly allocated and initiated\n");
+```    
