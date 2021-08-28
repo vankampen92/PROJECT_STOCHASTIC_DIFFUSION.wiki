@@ -2,7 +2,7 @@
 
 First, I will explain the general structure of my main.c files. Starting from the beginning of the main.c file, I will copy-paste lines of code and explain them line per line. Hyper links will develop further and give more details on every aspect of the code. 
 
-```
+```c
 #include <Include/MODEL.h>
 
 #include "global.h"
