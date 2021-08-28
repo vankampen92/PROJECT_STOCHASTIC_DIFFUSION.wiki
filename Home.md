@@ -52,7 +52,7 @@ In any directory where there is a main function, there will be always the follow
 - default.c
 - report.c
 
-and only functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c
+and only additional files containing functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c.
 
 
 
