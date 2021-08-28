@@ -1,6 +1,6 @@
 # Main code example (main.c)
 
-First, I will explain the general structure of my main.c files. Starting from the beginning of the main.c file, I will copy-paste lines of code and explain them line per line. Hyper links will develop further and give more details on every aspect of the code. 
+First, I will explain the general structure of my main.c files. The particular example I am using is here (). Starting from the beginning of the main.c file, I will copy-paste lines of code and explain them line per line. Some hyper links will give more details on every aspect of the code. 
 
 ```c
 #include <Include/MODEL.h>
@@ -52,7 +52,7 @@ In any directory where there is a main function, there will be always the follow
 - default.c
 - report.c
 
-and only additional files containing functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c.
+and only additional files containing functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c. Of course, when you 
 
 
 
