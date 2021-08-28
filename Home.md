@@ -62,8 +62,8 @@ As mentioned, apart from `P_ARG`, there are other global variables defined in gl
 
 ```c
 #include <include.Output_Variables.default.aux.c>
-  
   P_A_R_A_M_E_T_E_R___T_A_B_L_E___A_L_L_O_C(   &Table );
   P_A_R_A_M_E_T_E_R___T_A_B_L_E___U_P_L_O_A_D( &Table, Index_Output_Variables );
   printf(" Parameter_Table structure has been correctly allocated and initiated\n");
 ```    
+
