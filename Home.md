@@ -36,7 +36,7 @@ Most main functions rely on:
 * Time, a structure of Time_Control type. 
 * Time_Dependence, a structure of Time_Dependence_Control type. 
 
-The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls a whole bunch of project compilation/build parameters and, and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure. `P_ARG` is also defined in the file MODEL.h, and collects the pointer to the variable `Table` of type `Parameter_Table`. This pointer is only used by the `ArgumentControl(...)` function. 
+The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls a whole bunch of project compilation/build parameters and, and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure. `P_ARG` is defined in the file global.h, and collects the pointer to the variable `Table` of type `Parameter_Table`. This pointer is then a global variable, which will be only used by the `ArgumentControl(...)` function. The rest of global variables defined in global.h may be used by any function, but, for a better organization of the code, I restrain myself from abusing of the possibility. As we will se, only functions called at the beginning of code execution such as    
 
 After all that, it comes the inclusion of file (default.c), which defines the default variables of command line parameters. Those parameters not defined at the command line will be left with these default values. 
 
@@ -52,7 +52,7 @@ In any directory where there is a main function, there will be always the follow
 - default.c
 - report.c
 
-and only additional files containing functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c. Of course, when you list all the files from a directory, apart from the files listed above, you usually see the executable file (or files), some output files (*.dat or *.txt or *tex), and sometimes object files (*.o). All object files are irrelevant, and, once the executable file has been built, can be deleted typing 
+and only additional files containing functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c. Of course, when you list all the files from a directory, apart from the files listed above, you usually see the executable file (or files), some output files (*.dat or *.txt or *.tex), and sometimes object files (*.o). All object files are irrelevant, and, once the executable file has been built, can be deleted typing 
 
 > .~$ make clean 
 
