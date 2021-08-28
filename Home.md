@@ -40,5 +40,9 @@ The definition of these structures is given in the super-super-header file, MODE
 
 After all that, it comes the inclusion of file (default.c), which defines the default variables of command line parameters. Those parameters not defined at the command line will be left with these default values. 
 
-Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(...)`), which is done, of course, in case there are parameters to read. 
+Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(...)`), which is done, of course, only in case there are parameters to read. 
+
+In any directory where there is a main function, there will be always the following accompanying files: 
+
+
 
