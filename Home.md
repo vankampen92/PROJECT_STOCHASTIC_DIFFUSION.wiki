@@ -10,7 +10,7 @@ First, I will explain the general structure of my main.c files. The particular m
 gsl_rng * r;
 ```
 The first three lines are explained in order:
-* MODEL.h is super header file of the project.  It contains the definitions of all project structures and `# define` variables. 
+* MODEL.h is super header file of the project.  It contains the definitions of all project structures and `#define` variables. 
 * global.h defines global variables, this is, all model parameters able to be command line arguments. 
 * `gsl_rng * r` is a pointer to a GSL native structure (`gsl_rng`) used in the generation of random numbers.  
 
