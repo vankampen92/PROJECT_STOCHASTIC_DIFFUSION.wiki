@@ -38,7 +38,7 @@ Most main functions rely on:
 
 The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls a whole bunch of project compilation/build parameters and, and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure. `P_ARG` is defined in the file global.h, and collects the pointer to the variable `Table` of type `Parameter_Table`. This pointer is then a global variable, which will be only used by the `ArgumentControl(...)` function. 
 
-After all that, it comes the inclusion of file (default.c), which defines the default variables of command line parameters. Those parameters not defined at the command line will be left with these default values. 
+After all that, it comes the inclusion of file (default.c), which defines the default values for the variables of command line parameters. Those parameters not defined at the command line will be left with these default values. 
 
 Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(...)`), which is done, of course, only in case there are parameters to read. 
 
