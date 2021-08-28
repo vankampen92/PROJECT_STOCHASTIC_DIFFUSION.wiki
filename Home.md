@@ -16,7 +16,7 @@ The first three lines are explained in order:
 
 There are usually comments (/* */) after (or sometimes before) these three code lines. These comments are used to give a short explanation of what the program is meant for, how to compile and link the code to generate the executable program (through calling a makefile), and examples of execution calls. After all that, you will invariably find the definition of a C main function in the usually way when command line arguments are required:
 
-```
+```c
 int main(int argc, char **argv)
 {
   int i;
