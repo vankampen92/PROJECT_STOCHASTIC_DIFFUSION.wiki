@@ -44,5 +44,16 @@ Then, there is the conditional call to the function that reads parameters from t
 
 In any directory where there is a main function, there will be always the following accompanying files: 
 
+- makeflie
+- main.c
+- global.h
+- extern.h
+- argumentControl.c  (sometimes also argumentControl_fprintf.c)
+- default.c
+- report.c
+
+and only functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c
+
+
 
 
