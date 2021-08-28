@@ -1,6 +1,6 @@
 # Main code example (main.c)
 
-First, I will explain the general structure of my main.c files. The particular example I am using is here (). Starting from the beginning of the main.c file, I will copy-paste lines of code and explain them line per line. Some hyper links will give more details on every aspect of the code. 
+First, I will explain the general structure of my main.c files. The particular main code example I will use can be found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION). Starting from the beginning of the main.c file, I will copy-paste lines of code and explain them line per line. Some hyper links will give more details on every aspect of the code. 
 
 ```c
 #include <Include/MODEL.h>
