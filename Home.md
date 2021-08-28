@@ -36,4 +36,4 @@ Most main functions rely on:
 * Time, a structure of Time_Control type. 
 * Time_Dependence, a structure of Time_Dependence_Control type. 
 
-The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls the whole project and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure.   
+The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls the whole project compilation/build parameters and, and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure.   
