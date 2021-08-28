@@ -56,6 +56,6 @@ and only additional files containing functions that are directly called in the m
 
 > .~$ make clean 
 
-
+The reason for more than one executable file within the same directory is that the same code can be compiled in different ways by extensively using conditional compilation. This requires to define environment variables, all of them defined in the makefile file.  
 
 
