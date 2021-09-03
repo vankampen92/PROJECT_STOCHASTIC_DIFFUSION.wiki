@@ -73,17 +73,19 @@ The objective of these lines of code is setting up a whole code execution. In pa
 ```console
 dalonso@vankampen92:~$  ./DIFFUSION -y0 0 -y2 1 -HS 1 -HM 100 -HX 10 -HY 10 -Hu 0.1 -n 2 -v0 0 -v1 60 -G0 1 -G1 2 -tn 50 -t0 0.0 -t1 50.0 -t4 0 -tR 10 -xn 0 -xN 1000 -HN 1000 -G2 1 -G3 0.0 -G4 50.0 -G5 1 -G6 0.0 -G7 6000.0
 ```
-All these are all input arguments corresponding to variables that are defined through [`global.h`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/global.h) and read through the [`ArgumentControl()`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/argumentControl.c) function. All over you will find a lot of `#include [FILE]` code lines. Files to include are either headers, included at the beginning of the file, or auxiliary files which are included, often in a hierarchical way, within the code itself. They make definitions and assignations required over and over again. Therefore, they are maintained in only one directory, usually the [`./Include`]((https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include) directory, and parsed in the different places over the code of a variety of functions. Any on my project has usually the following directory structure, you can check with the command:  
+All these are all input arguments corresponding to variables that are defined through [`global.h`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/global.h) and read through the [`ArgumentControl()`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/argumentControl.c) function. All over you will find a lot of `#include [FILE]` code lines. Files to include are either headers, included at the beginning of the file, or auxiliary files which are included, often in a hierarchical way, within the code itself. They make definitions and assignations required over and over again. Therefore, they are maintained in only one directory, usually the [`./Include`]((https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include) directory, and parsed in the different places over the code of a variety of functions. Any on my project has usually the following directory structure, which you can check with the command:  
 
 ```console
 dalonso@vankampen92:~$  tree 
 ```
-Indentify, please, at least the following important directories:
+Identify, please, at least the following important directories:
 - [`./Include`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include)
 - [`./Library`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Library)
 - [`./Assign_Model_Variables`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Assign_Model_Variables)
 - [`./MODEL_CALCULATIONS`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS)
 - and several directories starting with `./Definition_*`
+
+Importantly, any included file starting with `include.*` will be found in the `/Include` sub-directory. Most required libraries are compiled and build in different sub-directories of the `/Library` directory. Model variables change from model to model, so definitions and assignations are specifically made in `/Assing_Model_Variables` sub-directories for the different models considered. Finally, the execution of code to make different calculations, and make specific runs and simulations are made in `./MODEL_CALCULATIONS` sub-directories. 
 
 ```c
 /* B E G I N : Reserving memmory for Parameter Space */
