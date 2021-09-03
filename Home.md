@@ -42,7 +42,7 @@ After all that, it comes the inclusion of file (default.c), which defines the de
 
 Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(...)`), which is done, of course, only in case there are parameters to read. 
 
-In any directory where there is a main function, there will be always the following accompanying files: 
+Except in some rare cases. I use the prescription of one main file per working sub-directory. A working sub-directory will contain files to be compiled, linked, and executed. In any such sub-directory where there is a main function, there will be always the following accompanying files: 
 
 - makeflie
 - main.c
@@ -52,7 +52,7 @@ In any directory where there is a main function, there will be always the follow
 - default.c
 - report.c
 
-and only additional files containing functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c. Of course, when you list all the files from a directory, apart from the files listed above, you usually see the executable file (or files), some output files (`"*.dat", "*.txt", "*.tex", "*.png", and "*.pdf"`), and sometimes object files (`"*.o"`). All object files are irrelevant, and, once the executable file has been built, can be deleted typing:
+Some additional files may be also present, containing functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c. Of course, when you list all the files from a directory, apart from the files listed above, you usually see the executable file (or files), some output files (`"*.dat", "*.txt", "*.tex", "*.png", and "*.pdf"`), and sometimes object files (`"*.o"`). All object files are irrelevant, and, once the executable file has been built, can be deleted typing:
 
 ```console
 dalonso@vankampen92:~$ make clean
