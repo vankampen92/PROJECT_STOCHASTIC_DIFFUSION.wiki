@@ -31,7 +31,7 @@ DET_DIR=${PROJECT_DIR}MODEL_CALCULATIONS/TEMPORAL_EVOLUTION_DETERMINISTIC/#
 C_NR=${PROJECT_DIR}Library/C_NumRecip/#############
 GSL_DA=${PROJECT_DIR}Library/GSL_RANDOM/##########
 HEAD.H =${PROJECT_DIR}Include/MODEL.h##############
-# Mac users, please add this directore to the list 
+# Mac users, please add this directory to the list 
 # of library paths:
 # MAC_OPT_DIR=/opt/local/include/
 INCLUDE_DIR=${PROJECT_DIR}Include/#################
