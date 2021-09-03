@@ -83,7 +83,7 @@ Identify, please, at least the following important directories:
 - [`./MODEL_CALCULATIONS`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS)
 - and several directories starting with `./Definition_*`
 
-Importantly, any included file starting with `include.*` will be found in the `/Include` sub-directory. Most required libraries are compiled and built in different sub-directories of the `/Library` directory. Model variables change from model to model, so definitions and assignations are specifically made in `/Assing_Model_Variables` sub-directories for the different models considered. Finally, the execution of code to make different calculations, and make specific runs and simulations are made in `./MODEL_CALCULATIONS` sub-directories. 
+Importantly, any included file starting with `include.*` will be found in the `./Include` sub-directory. Most required libraries are compiled and built in different sub-directories of the `./Library` directory. Model variables change from model to model, so definitions and assignations are specifically made in `./Assing_Model_Variables` sub-directories for the different models considered. Finally, the execution of code to make different calculations, and make specific runs and simulations are made in `./MODEL_CALCULATIONS` sub-directories. 
 
 ```c
 /* B E G I N : Reserving memmory for Parameter Space */
