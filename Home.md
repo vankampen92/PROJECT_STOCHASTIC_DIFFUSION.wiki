@@ -83,7 +83,7 @@ Indentify, please, at least the following important directories:
 - [`./Library`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Library)
 - [`./Assign_Model_Variables`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Assign_Model_Variables)
 - [`./MODEL_CALCULATIONS`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS)
-- and several directories starting with `.\Definition_*`
+- and several directories starting with `./Definition_*`
 
 ```c
 /* B E G I N : Reserving memmory for Parameter Space */
