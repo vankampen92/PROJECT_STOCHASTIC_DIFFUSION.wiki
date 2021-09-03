@@ -42,7 +42,7 @@ After all that, it comes the inclusion of file (default.c), which defines the de
 
 Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(...)`), which is done, of course, only in case there are parameters to read. 
 
-Except in some rare cases. I use the prescription of one main file per working sub-directory. A working sub-directory will contain files to be compiled, linked, and executed. In any such sub-directory where there is a main function, there will be always the following accompanying files: 
+Except in some rare cases, I use the prescription of one main file per working sub-directory. A working sub-directory will contain files to be compiled, linked, and executed. In any such sub-directory where there is a main function, there will be always the following accompanying files: 
 
 - makeflie
 - main.c
@@ -64,8 +64,27 @@ As mentioned, apart from `P_ARG`, there are other global variables defined in gl
 
 ```c
 #include <include.Output_Variables.default.aux.c>
-  P_A_R_A_M_E_T_E_R___T_A_B_L_E___A_L_L_O_C(   &Table );
+  P_A_R_A_M_E_T_E_R___T_A_B_L_E___A_L_L_O_C( &Table );
   P_A_R_A_M_E_T_E_R___T_A_B_L_E___U_P_L_O_A_D( &Table, Index_Output_Variables );
   printf(" Parameter_Table structure has been correctly allocated and initiated\n");
 ```    
+The objective of these lines of code is setting up a whole code execution. In particular, global variables, which values have been assigned though a default call (see `#include "default.c"`) or through the command line (see `argumentControl.c`), will be uploaded to `Table`, the main structure controlling code execution. If you look at the file `include.Output_Variables.default.aux.c`, you will see that here certain definition are made that depend on some variables, whole value may have changed by the command line call.
+
+```c
+/* B E G I N : Reserving memmory for Parameter Space */
+#include <include.Parameter_Space.default.aux.c>
+  if( No_of_PARAMETERS == Table.TOTAL_No_of_MODEL_PARAMETERS ) {
+    /* Full parameter space is in place. See also Model_Variables_Code.c */
+    for(i=0; i<Table.TOTAL_No_of_MODEL_PARAMETERS; i++) Index[i] = Table.Index[i];
+    No_of_PARAMETERS = Table.TOTAL_No_of_MODEL_PARAMETERS;
+  }
+  Parameter_Space * Space = (Parameter_Space *)calloc(1, sizeof(Parameter_Space));
+  Parameter_Space_Alloc( Space, No_of_PARAMETERS, d);
+  Parameter_Space_Initialization( Space, No_of_PARAMETERS, TOLERANCE, MAX_No_of_ITERATIONS,
+    d, Index, Ranges, Acc);
+  Table.S = Space;
+  printf(" Parameter_Space structure has been correctly allocated and initiated\n");
+/*     E N D : ------------------------------------- */llocated and initiated\n");
+```    
+
 
