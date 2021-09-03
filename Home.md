@@ -84,7 +84,7 @@ The objective of these lines of code is setting up a whole code execution. In pa
     d, Index, Ranges, Acc);
   Table.S = Space;
   printf(" Parameter_Space structure has been correctly allocated and initiated\n");
-/*     E N D : ------------------------------------- */llocated and initiated\n");
+/*     E N D : ------------------------------------- */
 ```    
 
 
