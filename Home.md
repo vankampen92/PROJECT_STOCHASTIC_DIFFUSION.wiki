@@ -4,9 +4,7 @@ First, I will explain the general structure of my main.c files. The particular m
 
 ```c
 #include <Include/MODEL.h>
-
 #include "global.h"
-
 gsl_rng * r;
 ```
 The first three lines are explained in order:
