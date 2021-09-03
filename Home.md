@@ -79,10 +79,10 @@ All these are all input arguments corresponding to variables that are defined th
 dalonso@vankampen92:~$  tree 
 ```
 Indentify, please, at least the following important directories:
-- [`./Include`]((https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include)
-- [`./Library`]((https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Library)
-- [`./Assign_Model_Variables`]((https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Assign_Model_Variables)
-- [`./MODEL_CALCULATIONS`]((https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS)
+- [`./Include`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include)
+- [`./Library`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Library)
+- [`./Assign_Model_Variables`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Assign_Model_Variables)
+- [`./MODEL_CALCULATIONS`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS)
 - and several directories starting with `.\Definition_*`
 
 ```c
