@@ -85,6 +85,8 @@ Identify, please, at least the following important directories:
 
 Importantly, any included file starting with `include.*` will be found in the `./Include` sub-directory. Most required libraries are compiled and built in different sub-directories of the `./Library` directory. Model variables change from model to model, so definitions and assignations are specifically made in `./Assing_Model_Variables` sub-directories for the different models considered. Finally, the execution of code to make different calculations, and make specific runs and simulations are made in `./MODEL_CALCULATIONS` sub-directories. 
 
+After Table allocation and initialization, you find the following:
+
 ```c
 /* B E G I N : Reserving memmory for Parameter Space */
 #include <include.Parameter_Space.default.aux.c>
@@ -101,5 +103,5 @@ Importantly, any included file starting with `include.*` will be found in the `.
   printf(" Parameter_Space structure has been correctly allocated and initiated\n");
 /*     E N D : ------------------------------------- */
 ```    
-
+Here the program reserve memory for another important structure, `Space` of type `Parameter_Space`. The `if` statement you find controls whether the program will reserve memory for the full model parameter space or not. It the latter case, the program will only reserve memory for a parameter subspace defined by the array `Index`.  
 
