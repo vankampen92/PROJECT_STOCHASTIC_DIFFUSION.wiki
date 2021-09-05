@@ -36,7 +36,7 @@ Most main functions rely on:
 
 The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls a whole bunch of project compilation/build parameters and, and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure. `P_ARG` is defined in the file global.h, and collects the pointer to the variable `Table` of type `Parameter_Table`. This pointer is then a global variable, which will be only used by the `ArgumentControl(...)` function. 
 
-After all that, it comes the inclusion of file (default.c), which defines the default values for the variables of command line parameters. Those parameters not defined at the command line will be left with these default values. 
+After all that, it comes the inclusion of file (default.c), which assigns the default values for the variables of command line parameters. Those parameters not assigned at the command line will be left with these default values. 
 
 Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(...)`), which is done, of course, only in case there are parameters to read. 
 
@@ -58,7 +58,7 @@ dalonso@vankampen92:~$ make clean
 
 The reason for more than one executable file within the same directory is that the same code can be compiled in different ways by extensively using conditional compilation. This requires to define environment variables, all of them defined in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Makefile) file.  
 
-As mentioned, apart from `P_ARG`, there are other global variables defined in global.h, which may be used by any function, but, for a better organization of the code, I restrain myself from abusing of this possibility. As we will see, global variables will be only used by functions called at the beginning of code execution in the `main.c` file, intended to set up every single execution, such as: 
+As mentioned, apart from `P_ARG`, there are other global variables defined in global.h, which may be used by any function, but, for a better organization of the code, I restrain myself from abusing of this possibility. As we will see, global variables will be only used by functions called at the beginning of code execution in the `main.c` file, intended to set up every single execution, as you see in the following code lines: 
 
 ```c
 #include <include.Output_Variables.default.aux.c>
@@ -66,7 +66,7 @@ As mentioned, apart from `P_ARG`, there are other global variables defined in gl
   P_A_R_A_M_E_T_E_R___T_A_B_L_E___U_P_L_O_A_D( &Table, Index_Output_Variables );
   printf(" Parameter_Table structure has been correctly allocated and initiated\n");
 ```    
-The objective of these lines of code is setting up a whole code execution. In particular, global variables, which values have been assigned though a default call (see `#include "default.c"`) or through the command line (see [`argumentControl.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/argumentControl.c)), will be uploaded to `Table`, the main structure controlling code execution. If you look at the file [`include.Output_Variables.default.aux.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Output_Variables.default.aux.c), you will see there that certain definitions are made that depend on some variables whose value may have changed by the command line call. Execution can be quite complex: 
+The objective of these lines of code is setting up a whole code execution. In particular, global variables, which values have been assigned though a default call (see `#include "default.c"`) or through the command line (see [`argumentControl.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/argumentControl.c)), will be uploaded to `Table`, the main structure controlling code execution. If you look at the file [`include.Output_Variables.default.aux.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Output_Variables.default.aux.c), you will see there that certain definitions are made that depend on some variables whose value may have changed by the command line call. Execution calls can be quite complex, for instance: 
 
 ```console
 dalonso@vankampen92:~$  ./DIFFUSION -y0 0 -y2 1 -HS 1 -HM 100 -HX 10 -HY 10 -Hu 0.1 -n 2 -v0 0 -v1 60 -G0 1 -G1 2 -tn 50 -t0 0.0 -t1 50.0 -t4 0 -tR 10 -xn 0 -xN 1000 -HN 1000 -G2 1 -G3 0.0 -G4 50.0 -G5 1 -G6 0.0 -G7 6000.0
@@ -103,5 +103,5 @@ After Table allocation and initialization, you find the following:
   printf(" Parameter_Space structure has been correctly allocated and initiated\n");
 /*     E N D : ------------------------------------- */
 ```    
-Here the program reserve memory for another important structure, `Space` of type `Parameter_Space`. The `if` statement you find controls whether the program will reserve memory for the full model parameter space or not. It the latter case, the program will only reserve memory for a parameter subspace defined by the array `Index`.  Notice that `d`, `Index`, `Ranges`, and `Acc` are global arrays, containing global variables values assigned through either default files or input arguments. They are defined in [include.Parameter_Space.global.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Parameter_Space.globa.h) 
+Here the program reserve memory for another important structure, `Space` of type `Parameter_Space`. The `if` statement you find controls whether the program will reserve memory for the full model parameter space or not. It the latter case, the program will only reserve memory for a parameter subspace defined by the array `Index`.  Notice that `d`, `Index`, `Ranges`, and `Acc` are global arrays, containing global variables values assigned through either default files or input arguments. They are defined in [include.Parameter_Space.global.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Parameter_Space.global.h) and allocated in [#include  <include.Parameter_Space.default.aux.c>](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Parameter_Space.default.aux.c)
 
