@@ -56,7 +56,7 @@ Some additional files may be also present, containing functions that are directl
 dalonso@vankampen92:~$ make clean
 ```
 
-The reason for more than one executable file within the same directory is that the same code can be compiled in different ways by extensively using conditional compilation. This requires to define environment variables, all of them defined in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Makefile) file.  
+The reason for more than one executable file within the same directory is that the same code can be compiled in different ways by extensively using conditional compilation. This allows different models from a common family to be built, and requires to define environment variables, which specify which model and how a particular model should be compiled and built. All of them are defined in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Makefile) file.  
 
 As mentioned, apart from `P_ARG`, there are other global variables defined in global.h, which may be used by any function, but, for a better organization of the code, I restrain myself from abusing of this possibility. As we will see, global variables will be only used by functions called at the beginning of code execution in the `main.c` file, intended to set up every single execution, as you see in the following code lines: 
 
