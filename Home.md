@@ -113,29 +113,20 @@ This emphasized that `Table`, the structure of `Parameter_Table` type, is an umb
   Trend_Control * Tr;
   Time_Control * T;
   Time_Dependence_Control * TDC;
-
   /* * * Parameter_Model * * * */
   #include "include.Parameter_Model.global.h"
   Parameter_Model * P;
-    
   #include "include.Initial_Conditions.global.h"
   Parameter_Space * IC_Space;
-
   #include "include.Error_Control.global.h"
   Parameter_Space * E_Space; 
-
   /* * * Parameter_Space * * * */
-  /* What follows defines a parameter sub-space within
-     the whole parameter space
-  */
   Parameter_Space * S;
-
 #if defined CPGPLOT_REPRESENTATION
   #include <include.CPG.global.h>
   Parameter_CPGPLOT * CPG;
   Parameter_CPGPLOT * CPG_STO;
 #endif
-
   Community ** Patch_System;                      /* Stochastic Dynamics */
   /* * * * * * * * * */
 ```
