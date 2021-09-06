@@ -128,9 +128,6 @@ This emphasized that `Table`, the structure of `Parameter_Table` type, is an umb
   /* What follows defines a parameter sub-space within
      the whole parameter space
   */
-  int * Index;             // Vector defining the parameter subset to explore   */
-  double * Vector_Parameters;
-  //#include <include.PARAMETER_SPACE.global.h>
   Parameter_Space * S;
 
 #if defined CPGPLOT_REPRESENTATION
