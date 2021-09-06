@@ -109,7 +109,7 @@ Here the program reserve memory for another important structure, `Space` of type
 ```c 
 Table.S = Space;
 ```
-This emphasized that `Table`, the structure of `Parameter_Table` type, is an umbrella for the rest of data structures. Table defines a series of pointers to several structures (see [MODEL_Parameter_Table_STRUCT_DEF.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/MODEL_Parameter_Table_STRUCT_DEF.h)). See an extract of this file below:
+This emphasizes that `Table`, the structure of `Parameter_Table` type, is an umbrella for the rest of data structures. Table defines a series of pointers to several structures (see [MODEL_Parameter_Table_STRUCT_DEF.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/MODEL_Parameter_Table_STRUCT_DEF.h)). See an extract of this file below:
 ```c
   /* * * Time_Control amd Time Dependence Control * * * */
   Trend_Control * Tr;
@@ -145,7 +145,7 @@ As you see, `Table` defines members pointing to the following important structur
 - `* CPG_STO`, a pointer to a structure of `Parameter_CPGPLOT` type
 - `* Patch_System`, a pointer to a structure of `Community` type
 
-All these structures are defined in the [`./Include`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include) directory. See files of the form `MODEL_*_STRUCT_DEF.h`. Notice the conditional inclusion of pointers to CPGPLOT respresentation related structures (`CPG` and `CPG_STO`). Variables shared by `Table` structures and each of these structures are defined through the corresponding `#include <include.*.global.h>` code lines. These lines will be also parsed (through `#include <include.*.global.h>`) in the very definition ot each of the structures. Understanding how the structure `Table` is allocated and initialized at the beginning of any run, along with all the structures we listed above, which Table points to, is extremely important. A detailed description of the structure `Parameter_Table` is found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Parameter-Table-Structure). All over my code, a pointer to `Table` will be the generic way to exchange information between functions. 
+All these structures are defined in the [`./Include`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include) directory. See files of the form `MODEL_*_STRUCT_DEF.h`. Notice the conditional inclusion of pointers to CPGPLOT respresentation related structures (`CPG` and `CPG_STO`). Variables shared by `Table` structures and each of these structures are defined through the corresponding `#include <include.*.global.h>` code lines. These lines will be also parsed (through `#include <include.*.global.h>`) in the very definition ot each of the structures. Understanding how the structure `Table` is allocated and initialized at the beginning of any run, and how the command line can control this, along with all the structures we listed above, which Table points to, is extremely important. A detailed description of the structure `Parameter_Table` is found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Parameter-Table-Structure). All over my code, a pointer to `Table` will be the generic way to exchange information between functions. 
 
  
 
