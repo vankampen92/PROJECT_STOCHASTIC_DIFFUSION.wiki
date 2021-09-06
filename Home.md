@@ -132,15 +132,30 @@ This emphasized the `Table`, the structure of Parameter_Table type, is an umbrel
   double * Vector_Parameters;
   //#include <include.PARAMETER_SPACE.global.h>
   Parameter_Space * S;
+
+#if defined CPGPLOT_REPRESENTATION
+  #include <include.CPG.global.h>
+  Parameter_CPGPLOT * CPG;
+  Parameter_CPGPLOT * CPG_STO;
+#endif
+
+  Community ** Patch_System;                      /* Stochastic Dynamics */
   /* * * * * * * * * */
 ```
 As you see, `Table` defined members pointing to the following important structures: 
 
-- 
+- Tr
+- T
+- TDC
+- P
+- IC_Space
+- E_Space
+- S
+- CPG
+- CPG_STO
+- Patch_System
 
-Variables shared by `Table` structures and each these structures 
-
-A detailed description of the structure `Parameter_Table` is found [here]().
+Notice the conditional inclusion of pointers to CPGPLOT respresentation related structures (`CPG` and `CPG_STO`). Variables shared by `Table` structures and each of these structures are defined through the corresponding `#include <include.*.global.h>` code lines. Understanding how the structure `Table` is allocated and initialized at the beginning of any run, along with all the structures we listed above and Table points to, is extremely important. A detailed description of the structure `Parameter_Table` is found [here]().
 
 
 
