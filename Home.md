@@ -107,7 +107,7 @@ Here the program reserve memory for another important structure, `Space` of type
 ```c 
 Table.S = Space;
 ```
-This emphasized the `Table`, the structure of Parameter_Table type, is an umbrella for the rest of data structures. Table define a series of pointers to several structures (see [MODEL_Parameter_Table_STRUCT_DEF.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/MODEL_Parameter_Table_STRUCT_DEF.h)):
+This emphasized the `Table`, the structure of Parameter_Table type, is an umbrella for the rest of data structures. Table defines a series of pointers to several structures (see [MODEL_Parameter_Table_STRUCT_DEF.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/MODEL_Parameter_Table_STRUCT_DEF.h)):
 ```c
   /* * * Time_Control amd Time Dependence Control * * * */
   Trend_Control * Tr;
@@ -134,7 +134,13 @@ This emphasized the `Table`, the structure of Parameter_Table type, is an umbrel
   Parameter_Space * S;
   /* * * * * * * * * */
 ```
+As you see, `Table` defined members pointing to the following important structures: 
 
+- 
+
+Variables shared by `Table` structures and each these structures 
+
+A detailed description of the structure `Parameter_Table` is found [here]().
 
 
 
