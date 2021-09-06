@@ -83,7 +83,7 @@ Identify, please, at least the following important directories:
 - [`./MODEL_CALCULATIONS`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS)
 - and several directories starting with `./Definition_*`
 
-Importantly, any included file starting with `include.*` will be found in the `./Include` sub-directory. Most required libraries are compiled and built in different sub-directories of the `./Library` directory. Model variables change from model to model, so definitions and assignations are specifically made in `./Assing_Model_Variables` sub-directories for the different models considered. Finally, the execution of code to make different calculations, and make specific runs and simulations are made in `./MODEL_CALCULATIONS` sub-directories. 
+Importantly, any included file starting with `include.*` will be found in the `./Include` sub-directory. These files do not include full independent functions, but only lines of code that are parsed at several points of the code. Most required libraries are compiled and built in different sub-directories of the `./Library` directory. Model variables change from model to model, so definitions and assignations are specifically made in `./Assing_Model_Variables` sub-directories for the different models considered. Finally, the execution of code to make different calculations, and make specific runs and simulations are made in `./MODEL_CALCULATIONS` sub-directories. 
 
 After Table allocation and initialization, you find the following:
 
@@ -103,7 +103,13 @@ After Table allocation and initialization, you find the following:
   printf(" Parameter_Space structure has been correctly allocated and initiated\n");
 /*     E N D : ------------------------------------- */
 ```    
-Here the program reserve memory for another important structure, `Space` of type `Parameter_Space`. The `if` statement you find controls whether the program will reserve memory for the full model parameter space or not. It the latter case, the program will only reserve memory for a parameter subspace defined by the array `Index`.  Notice that `d`, `Index`, `Ranges`, and `Acc` are global arrays, containing global variables values assigned through either default files or input arguments. They are defined in [include.Parameter_Space.global.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Parameter_Space.global.h) and allocated in [#include  <include.Parameter_Space.default.aux.c>](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Parameter_Space.default.aux.c) according to certain values that may have been changed by the command line call.
+Here the program reserve memory for another important structure, `Space` of type `Parameter_Space`. The `if` statement you find controls whether the program will reserve memory for the full model parameter space or not. It the latter case, the program will only reserve memory for a parameter subspace defined by the array `Index`.  Notice that `d`, `Index`, `Ranges`, and `Acc` are global arrays, containing global variables values assigned through either default files or input arguments. They are defined in [include.Parameter_Space.global.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Parameter_Space.global.h) and allocated in [#include  <include.Parameter_Space.default.aux.c>](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Parameter_Space.default.aux.c) according to certain values that may have been changed by the command line call. Let me pay attention to the line of code: 
+```c 
+Table.S = Space;
+```
+This emphasized the `Table`, the structure of Parameter_Table type, is an umbrella for the rest of data structures. Table define a series of pointers to several structures (see [MODEL_Parameter_Table_STRUCT_DEF.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/MODEL_Parameter_Table_STRUCT_DEF.h)):
+
+
 
 
 
