@@ -1,3 +1,5 @@
+The main objective of these Wiki pages is to give an overview of how my code is structured. I will start with the description a typical main file. 
+
 # Main code example (main.c)
 
 First, I will explain the general structure of my main.c files. A main code example can be found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/main.c). Most main files are only slight variation of this. I will copy-paste lines of code and explain them line per line from the the beginning of the `main.c` file up to the end. Some hyper links will give more details on every aspect of the code. 
