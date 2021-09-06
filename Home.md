@@ -108,7 +108,32 @@ Here the program reserve memory for another important structure, `Space` of type
 Table.S = Space;
 ```
 This emphasized the `Table`, the structure of Parameter_Table type, is an umbrella for the rest of data structures. Table define a series of pointers to several structures (see [MODEL_Parameter_Table_STRUCT_DEF.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/MODEL_Parameter_Table_STRUCT_DEF.h)):
+```c
+  /* * * Time_Control amd Time Dependence Control * * * */
+  Trend_Control * Tr;
+  Time_Control * T;
+  Time_Dependence_Control * TDC;
 
+  /* * * Parameter_Model * * * */
+  #include "include.Parameter_Model.global.h"
+  Parameter_Model * P;
+    
+  #include "include.Initial_Conditions.global.h"
+  Parameter_Space * IC_Space;
+
+  #include "include.Error_Control.global.h"
+  Parameter_Space * E_Space; 
+
+  /* * * Parameter_Space * * * */
+  /* What follows defines a parameter sub-space within
+     the whole parameter space
+  */
+  int * Index;             // Vector defining the parameter subset to explore   */
+  double * Vector_Parameters;
+  //#include <include.PARAMETER_SPACE.global.h>
+  Parameter_Space * S;
+  /* * * * * * * * * */
+``.
 
 
 
