@@ -142,20 +142,22 @@ This emphasized the `Table`, the structure of Parameter_Table type, is an umbrel
   Community ** Patch_System;                      /* Stochastic Dynamics */
   /* * * * * * * * * */
 ```
-As you see, `Table` defined members pointing to the following important structures: 
+As you see, `Table` defines members pointing to the following important structures: 
 
-- Tr
-- T
-- TDC
-- P
-- IC_Space
-- E_Space
-- S
-- CPG
-- CPG_STO
-- Patch_System
+- * Tr, a structure of `Trend_Control`
+- * T, a structure of `Time_Control`
+- * TDC, a structure of `Time_Dependence_Control`
+- * P, a structure of `Parameter_Model`
+- * IC_Space, a structure of `Parameter_Space`
+- * E_Space, a structure of `Parameter_Space`
+- * S, a structure of `Parameter_Space`
+- * CPG, a structure of `Parameter_CPGPLOT`
+- * CPG_STO, a structure of `Parameter_CPGPLOT`
+- * Patch_System, a structure of 
 
-Notice the conditional inclusion of pointers to CPGPLOT respresentation related structures (`CPG` and `CPG_STO`). Variables shared by `Table` structures and each of these structures are defined through the corresponding `#include <include.*.global.h>` code lines. Understanding how the structure `Table` is allocated and initialized at the beginning of any run, along with all the structures we listed above and Table points to, is extremely important. A detailed description of the structure `Parameter_Table` is found [here]().
+All these structures are defined in the [`./Include`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include) directory. See files of the form `MODEL_*_STRUCT_DEF.h`. Notice the conditional inclusion of pointers to CPGPLOT respresentation related structures (`CPG` and `CPG_STO`). Variables shared by `Table` structures and each of these structures are defined through the corresponding `#include <include.*.global.h>` code lines. Understanding how the structure `Table` is allocated and initialized at the beginning of any run, along with all the structures we listed above, which Table points to, is extremely important. A detailed description of the structure `Parameter_Table` is found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Parameter-Table-Structure). A pointer to `Table` will be the generic way to exchange information between functions.
+
+ 
 
 
 
