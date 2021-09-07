@@ -147,6 +147,20 @@ As you see, `Table` defines members pointing to the following important structur
 
 All these structures are defined in the [`./Include`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include) directory. See files of the form `MODEL_[Name_of_Structure_Type]_STRUCT_DEF.h`. Notice the conditional inclusion of pointers to CPGPLOT respresentation related structures (`CPG` and `CPG_STO`). Variables shared by `Table` structures and each of these structures are defined through the corresponding `#include <include.*.global.h>` code lines. These lines will be also parsed (through `#include <include.*.global.h>`) in the very definition ot each of the structures. Understanding how the structure `Table` is allocated and initialized at the beginning of any run, and how the command line can control this, along with all the structures we listed above, which Table points to, is extremely important. A detailed description of the structure `Parameter_Table` is found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Parameter-Table-Structure). All over my code, a pointer to `Table` will be the generic way to exchange information between functions. 
 
+Next in the [main code](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/main.c) you will find:
+```c
+#include <gsl_random_number_Setup.c>
+  #if defined VERBOSE
+  /* BEGIN: Checking Random Number Generator Setup */
+  for(i=0; i<10; i++){
+    printf( "f(%d)=%g, ", i, gsl_rng_uniform(r) );
+    printf( "f_GAUS(%d)=%g\n", i, gsl_ran_gaussian(r, 1.0) );
+  }
+  printf("\n"); Press_Key();
+  /*   END: Checking Random Number Generator Setup */
+  #endif
+```
+This parses a file ([gsl_random_number_Setup.c]())
  
 
 
