@@ -199,7 +199,7 @@ if (TYPE_of_TIME_DEPENDENCE == 0) {
 ```
 Here you see that only the `Time` structure (of type [Time_Control](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Include/MODEL_Time_Control_STRUCT_DEF.h)) is required if there are no time-dependent parameters. Otherwise, both `Time` and `Time_Dependence` (of type [Time_Dependence_Control](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Include/MODEL_Time_Dependence_Control_STRUCT_DEF.h)) should be allocated and initialized. These structures are allocated according the several input arguments. These arguments control if there is and the type of parameter time dependence, and determine how every model calculation is conducted. How this is achieved requires to carefully understand these [time structures](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Time-Dependence-Control) and their associated input arguments (see [include.Time_Control.global.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Include/include.Time_Control.global.h)) and [include.Time_Dependence_Control.global.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Include/include.Time_Dependence_Control.global.h)). 
 
-The next block is concerned with setting up the graphical output. This is based on [CPGPLOT]().
+The next block is concerned with setting up the graphical output. This is based on [CPGPLOT](https://github.com/vankampen92/CPGPLOT).
 
 ```c
 ```
