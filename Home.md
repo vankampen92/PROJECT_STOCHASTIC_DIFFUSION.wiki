@@ -202,6 +202,21 @@ Here you see that only the `Time` structure (of type [Time_Control](https://gith
 The next block is concerned with setting up the graphical output. This is based on [CPGPLOT](https://github.com/vankampen92/CPGPLOT).
 
 ```c
+#if defined CPGPLOT_REPRESENTATION
+  Table.CPG = A_C_T_I_V_A_T_E___C_P_G_P_L_O_T ( SUB_OUTPUT_VARIABLES, I_Time, 0, CPG_DRIVER_NAME);
+  Table.CPG_STO = A_C_T_I_V_A_T_E___2nd___C_P_G_P_L_O_T (0,
+							 SUB_OUTPUT_VARIABLES, I_Time,
+							 0, CPG_DRIVER_NAME);
+  printf(" Two Parameterh_CPGPLOT plotting structures have been correctly allocated and initiated\n");
+  printf(" These will open two windows (or two ploting devices of the same kind)\n");
+  printf(" Table.CPG will store deterministic dynamic variables to plot\n");
+  printf(" Table.CPG_STO will store stochastic dynamic variables to plot\n");
+  printf(" As a consquence, deterministic and stochastic dynamics can be plotted\n");
+  printf(" on the same device to compare (as it is done here, indicated by the first\n");
+  printf(" input argument (0) of the A_Ch_T_I_V_A_T_E___2nd___C_P_G_P_L_O_T function).\n");
+  printf(" Alternatively, two different devices (two different pdf files, for instance)\n");
+  printf(" can be used, if required (1).\n");
+#endif
 ```
  
 
