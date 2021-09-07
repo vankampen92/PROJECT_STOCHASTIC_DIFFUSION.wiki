@@ -164,7 +164,7 @@ This parses a file ([gsl_random_number_Setup.c](https://github.com/vankampen92/P
 ```sh 
 V=VERBOSE###################################### Possibilities: 'VERBOSE' / 'NON_VERBOSE'
 ```
-a variable of environment that will passed as an option `-D${D}` to the compiler `gcc` at the compilation step. 
+a variable of environment that will be passed as an option `-D${D}` to the compiler `gcc` at the compilation step. Several environment variables of this kind are defined in the makefile to control conditional compilation in this manner. 
 
 
  
