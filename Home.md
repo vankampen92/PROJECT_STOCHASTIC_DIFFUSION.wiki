@@ -197,7 +197,7 @@ if (TYPE_of_TIME_DEPENDENCE == 0) {
     printf(" correctly allocated and set up\n");
   }
 ```
-Here you see that the only the `Time` structure (of type [Time_Control](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Include/MODEL_Time_Control_STRUCT_DEF.h)) is required if there are no time-dependent parameters. Otherwise, both `Time` and `Time_Dependence` (of type [Time_Dependence_Control](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Include/MODEL_Time_Dependence_Control_STRUCT_DEF.h))  should be allocated and initialized.  
+Here you see that only the `Time` structure (of type [Time_Control](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Include/MODEL_Time_Control_STRUCT_DEF.h)) is required if there are no time-dependent parameters. Otherwise, both `Time` and `Time_Dependence` (of type [Time_Dependence_Control](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Include/MODEL_Time_Dependence_Control_STRUCT_DEF.h))  should be allocated and initialized.  
  
 
 
