@@ -218,6 +218,7 @@ The next block is concerned with setting up the graphical output. This is based 
   printf(" can be used, if required (1).\n");
 #endif
 ```
+Again this is controlled by conditional compilation through the variable of environment `CPGPLOT_REPRESENTATION`. 
  
 
 
