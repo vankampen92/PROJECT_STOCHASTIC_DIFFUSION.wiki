@@ -160,7 +160,7 @@ Next in the [main code](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUS
   /*   END: Checking Random Number Generator Setup */
   #endif
 ```
-This parses a file ([gsl_random_number_Setup.c]())
+This parses a file ([gsl_random_number_Setup.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM/gsl_random_number_Setup.c)) that is not a function itself, but it is maintained in different [directory](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM) 
  
 
 
