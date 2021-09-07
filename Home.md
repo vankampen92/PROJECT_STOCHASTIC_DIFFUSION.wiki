@@ -1,4 +1,4 @@
-The main objective of these Wiki pages is to give an overview of how my code is structured to address a common [problem](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/The-introduction-to-the-problem) in science. I will start with the description of the general structure of a typical main file. This will pave the way to introduce structures and functions in detail about the rest of code.   
+The main objective of these Wiki pages is to give an overview of how my code is structured to address a common [problem](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/The-introduction-to-the-problem) in science. I will start with the description of the general structure of a typical main file. This will pave the way to introduce structures and functions in detail about the rest of the code.   
 
 # Main code example (main.c)
 
