@@ -160,7 +160,7 @@ Next in the [main code](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUS
   /*   END: Checking Random Number Generator Setup */
   #endif
 ```
-This parses a file ([gsl_random_number_Setup.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM/gsl_random_number_Setup.c)) that is not a function itself, but it is maintained in a different [directory](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM). This is intended to setup a GSL-based random generator. You also see condition compilation here. If `VERBOSE` is defined, then extra information is printed out. This variable of environment is defined in the [makefile]https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Makefile). See line:
+This parses a file ([gsl_random_number_Setup.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM/gsl_random_number_Setup.c)) that is not a function itself, but it is maintained in a different [directory](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM). This is intended to setup a GSL-based random generator. You also see condition compilation here. If `VERBOSE` is defined, then extra information is printed out. This variable of environment is defined in the [makefile]https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/MODEL_CALCULATIONS/TEMPORAL_DYNAMICS/makefile). See line:
 ```sh 
 
 ```
