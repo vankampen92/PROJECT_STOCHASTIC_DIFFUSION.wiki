@@ -168,7 +168,34 @@ VERBOSE is then a variable of environment that will be passed as an option `-D${
 
 Reading on the [main code](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/main.c), you will find a block of code devoted to setup and initialize the time control structure:
 ```c
+if (TYPE_of_TIME_DEPENDENCE == 0) {
+    printf(" Time_Control structure will be allocated: \n");
+    printf(" %d output variables of length %d points will be allocated\n",
+	   SUB_OUTPUT_VARIABLES, I_Time);
+    T_I_M_E___C_O_N_T_R_O_L___A_L_L_O_C( &Time, &Table, I_Time);
+    T_I_M_E___C_O_N_T_R_O_L___U_P_L_O_A_D( &Time, &Table, I_Time);
+    printf(" Time_Control structure has been correctly allocated and set up\n");
+  }
+  else {
+    #include <include.Time_Dependence_Control.default.aux.c>
+    printf(" Time_Dependence_Control and Time_Control structures will be allocated: \n");
+    printf(" %d output variables of length %d points will be allocated\n",
+    SUB_OUTPUT_VARIABLES, I_Time);
+    Time_Dependence_Control_Alloc(&Time, &Time_Dependence, &Table,
+				  I_Time, TIME_DEPENDENT_PARAMETERS, No_of_COVARIATES);
 
+    int No_of_EMPIRICAL_TIMES = I_Time;
+    // Number of columns in the data files of time-dependent parameters
+    Time_Dependence_Control_Upload(&Time, &Time_Dependence, &Table,
+				   I_Time, No_of_EMPIRICAL_TIMES,
+				   TIME_DEPENDENT_PARAMETERS, TYPE_of_TIME_DEPENDENCE,
+				   TYPE_0_PARAMETERS, TYPE_1_PARAMETERS, TYPE_2_PARAMETERS,
+				   No_of_COVARIATES,
+				   dependent_parameter, forcing_pattern,
+				   "File_of_Covariates.dat", Name_of_FILE[0] );
+    printf(" Both Time_Control and Time_Dependence_Control structures have been\n");
+    printf(" correctly allocated and set up\n");
+  }
 ```
 
  
