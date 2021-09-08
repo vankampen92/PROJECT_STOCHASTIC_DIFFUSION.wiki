@@ -236,7 +236,7 @@ So far we have prepared the code to do the job by allocating and initializing th
 ```  
 Here the code calls the functions `M_O_D_E_L( &Table )` and `M_O_D_E_L___S_T_O( &Table )`, which are the ones doing the real job. They are defined in [MODEL.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/MODEL.c) and [MODEL_STO.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/MODEL_STO.c) files, respectively. Some models (such as `DIFFUSION_1R1C_2D`, `DIFFUSION_DRAG`, and `DIFFUSION_VRG`) do not have a stochastic counter-part implemented yet. This is the reason for the conditional compilation commands you see. The definition of these environment variables is done in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Makefile) file. There you will find the line, such as:
 ```sh 
-MODEL=DIFFUSION_1R1C ###################################### Possibilities: 'VERBOSE' / 'NON_VERBOSE'
+MODEL=DIFFUSION_1R1C ######################################
 ```
 In this case, `DIFFUSION_1R1C` is a variable of environment that will be passed as an option `-D${MODEL}` to the compiler `gcc` at the compilation step. Notice that when invoking the make file you can always change these definitions without explicitly modifying the makefile since it is the definition given at the command line the one that will prevail:
 ```console
