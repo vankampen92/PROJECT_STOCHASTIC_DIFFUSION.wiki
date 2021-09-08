@@ -242,7 +242,36 @@ In this case, `DIFFUSION_1R1C` is a variable of environment that will be passed 
 ```console
 dalonso@vankampen92:~$  make MODEL=DIFFUSION V=NON_VERBOSE 
 ```
+As you see, the rest of the code up to the very end, saves a table of parameters in Latex format and de-allocate all memory in order before the end of the program: 
+```c
+  /* BEGIN : -------------------------------------------------------------------------
+   */
+  char boundary_File[80];
+  sprintf(boundary_File, "boundary_Model_Parameter.c");
+  write_Parameter_Table___RANGES___VALUES___LATEX ( "Latex_Parameter_Table.tex",
+                                                    boundary_File,
+                                                    &Table,
+                                                    Space->P_MAX->data,
+                                                    Space->P_min->data, Space->No_of_PARAMETERS);
+  /*  END : ------------------------------------------------------------------------*/
+  /* BEGIN : Freeing All Memmory * * * * * * * * * * * * * * */
+  #if defined CPGPLOT_REPRESENTATION
+  P_A_R_A_M_E_T_E_R___C_P_G_P_L_O_T___F_R_E_E( Table.CPG, SUB_OUTPUT_VARIABLES );
+  P_A_R_A_M_E_T_E_R___C_P_G_P_L_O_T___F_R_E_E( Table.CPG_STO, SUB_OUTPUT_VARIABLES );
+  cpgclos();
+#endif
+  #include <include.Parameter_Space.default.free.c>
+  Parameter_Space_Free(Space, No_of_PARAMETERS); free( Space );
+  #include <include.Initial_Conditions.default.free.c>
+  #include <include.Output_Variables.default.free.c>
+  #include <include.Time_Dependence_Control.default.free.c>
+  if (TYPE_of_TIME_DEPENDENCE == 0) T_I_M_E___C_O_N_T_R_O_L___F_R_E_E( &Time, &Table );
+  else                        Time_Dependence_Control_Free( &Time_Dependence, &Table );
+  P_A_R_A_M_E_T_E_R___T_A_B_L_E___F_R_E_E( &Table );
+  /*  END : Freeing  All Memmory * * * * * * * * * * * * * * */
 
+  printf("\nEnd of progam\n");
+  return (0);
 
 
 
