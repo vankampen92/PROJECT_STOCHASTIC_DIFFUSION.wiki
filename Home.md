@@ -218,7 +218,26 @@ The next block is concerned with setting up the graphical output. This is based 
   printf(" can be used, if required (1).\n");
 #endif
 ```
-Again this is controlled by conditional compilation through the variable of environment `CPGPLOT_REPRESENTATION`. 
+Again this is controlled by conditional compilation through the variable of environment `CPGPLOT_REPRESENTATION`. The generation of code that only calculates and saves results in files is possible as long as `CPGPLOT_REPRESENTATION` is not defined. 
+
+So far we have prepared the code to do the job by allocating and initializing the `Table` structure and all the relevant structures `Table` points to. Now it comes the real job. In this case, this code calculates the temporal evolution of a model both deterministically (by numerical integration) and stochastically (by using the Gillespie algorithm): 
+
+```c
+  /* Deterministic Time Dynamics */
+  M_O_D_E_L( &Table );
+
+  // Some models (such as DIFFUSION_1R1C_2D) does no have a stochastic
+  // counter-part implemented yet!
+#ifndef DIFFUSION_1R1C_2D
+#ifndef DIFFUSION_DRAG
+#ifndef DIFFUSION_VRG
+  /* Stochastic Time Dynamics: A number of stochastic realizations     */
+  Parameter_Values_into_Parameter_Table(&Table);
+  M_O_D_E_L___S_T_O( &Table );
+#endif
+#endif
+#endif
+```  
  
 
 
