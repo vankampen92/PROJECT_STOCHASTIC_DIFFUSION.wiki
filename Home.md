@@ -220,7 +220,7 @@ The next block is concerned with setting up the graphical output. This is based 
 ```
 Again this is controlled by conditional compilation through the variable of environment `CPGPLOT_REPRESENTATION`. The generation of code that only calculates and saves results in files is possible as long as `CPGPLOT_REPRESENTATION` is not defined. 
 
-So far we have prepared the code to do the job by allocating and initializing the `Table` structure and all the relevant structures `Table` points to. Now it comes the real job. In this case, the core and the aim of the main function we have discussed is to calculate the temporal evolution of a model both deterministically (by numerical integration) and stochastically (by using the Gillespie algorithm): 
+So far we have prepared the code to do the job by allocating and initializing the `Table` structure and all the relevant structures `Table` points to. Now it comes the real job. In this case, the core and the aim of the main function we have discussed so far is to calculate the temporal evolution of a model both deterministically (by numerical integration) and stochastically (by using the Gillespie algorithm): 
 ```c
   /* Deterministic Time Dynamics                                       */
   M_O_D_E_L( &Table );
