@@ -222,11 +222,8 @@ Again this is controlled by conditional compilation through the variable of envi
 
 So far we have prepared the code to do the job by allocating and initializing the `Table` structure and all the relevant structures `Table` points to. Now it comes the real job. In this case, this code calculates the temporal evolution of a model both deterministically (by numerical integration) and stochastically (by using the Gillespie algorithm): 
 ```c
-  /* Deterministic Time Dynamics */
+  /* Deterministic Time Dynamics                                       */
   M_O_D_E_L( &Table );
-
-  // Some models (such as DIFFUSION_1R1C_2D) does no have a stochastic
-  // counter-part implemented yet!
 #ifndef DIFFUSION_1R1C_2D
 #ifndef DIFFUSION_DRAG
 #ifndef DIFFUSION_VRG
@@ -237,7 +234,7 @@ So far we have prepared the code to do the job by allocating and initializing th
 #endif
 #endif
 ```  
- 
+Some models (such as `DIFFUSION_1R1C_2D`, `DIFFUSION_DRAG`, and `DIFFUSION_VRG`) do not have a stochastic counter-part implemented yet. This is the reason for the conditional compilation commands you see there. 
 
 
 
