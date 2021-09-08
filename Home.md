@@ -238,7 +238,7 @@ Here the code calls the functions `M_O_D_E_L( &Table )` and `M_O_D_E_L___S_T_O( 
 ```sh 
 MODEL=DIFFUSION_1R1C ###################################### Possibilities: 'VERBOSE' / 'NON_VERBOSE'
 ```
-In this case, `DIFFUSION_1R1C` is a variable of environment that will be passed as an option `-D${MODEL}` to the compiler `gcc` at the compilation step. Notice that when invoking the make file you can always change these definitions without explicitly modifying the makefile since it is the definition given at command line the one that will prevail:
+In this case, `DIFFUSION_1R1C` is a variable of environment that will be passed as an option `-D${MODEL}` to the compiler `gcc` at the compilation step. Notice that when invoking the make file you can always change these definitions without explicitly modifying the makefile since it is the definition given at the command line the one that will prevail:
 ```console
 dalonso@vankampen92:~$  make MODEL=DIFFUSION V=NON_VERBOSE 
 ```
