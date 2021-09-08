@@ -242,7 +242,7 @@ In this case, `DIFFUSION_1R1C` is a variable of environment that will be passed 
 ```console
 dalonso@vankampen92:~$  make MODEL=DIFFUSION V=NON_VERBOSE 
 ```
-As you see, the rest of the code up to the very end, saves a table of parameters in Latex format and de-allocate all memory in order before the end of the program: 
+As you see, the rest of the code up to the very end, saves a table of parameters in Latex format and de-allocates all memory in order before the end of the program: 
 ```c
   /* BEGIN : -------------------------------------------------------------------------
    */
