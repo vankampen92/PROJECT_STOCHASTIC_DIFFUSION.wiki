@@ -162,7 +162,7 @@ Next in the [main code](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUS
 ```
 This parses a file ([gsl_random_number_Setup.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM/gsl_random_number_Setup.c)) that is not a function itself, but it is maintained in a different [directory](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM). This is intended to setup a GSL-based random generator. You also see conditional compilation here. If `VERBOSE` is defined, then extra information is printed out. This variable of environment is defined in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/makefile). See line:
 ```sh 
-V=VERBOSE###################################### Possibilities: 'VERBOSE' / 'NON_VERBOSE'
+V=VERBOSE ###################################### Possibilities: 'VERBOSE' / 'NON_VERBOSE'
 ```
 VERBOSE is then a variable of environment that will be passed as an option `-D${D}` to the compiler `gcc` at the compilation step. Several environment variables of this kind are defined in the makefile to control conditional compilation in this manner. 
 
@@ -234,9 +234,13 @@ So far we have prepared the code to do the job by allocating and initializing th
 #endif
 #endif
 ```  
-Here the code calls the functions `M_O_D_E_L( &Table )` and `M_O_D_E_L___S_T_O( &Table )`, which are the ones doing the real job. They are defined in [MODEL.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/MODEL.c) and [MODEL_STO.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/MODEL_STO.c) files, respectively. Some models (such as `DIFFUSION_1R1C_2D`, `DIFFUSION_DRAG`, and `DIFFUSION_VRG`) do not have a stochastic counter-part implemented yet. This is the reason for the conditional compilation commands you see. The definition of these environment variables is done in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Makefile) file. There you will find the line: 
+Here the code calls the functions `M_O_D_E_L( &Table )` and `M_O_D_E_L___S_T_O( &Table )`, which are the ones doing the real job. They are defined in [MODEL.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/MODEL.c) and [MODEL_STO.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/MODEL_STO.c) files, respectively. Some models (such as `DIFFUSION_1R1C_2D`, `DIFFUSION_DRAG`, and `DIFFUSION_VRG`) do not have a stochastic counter-part implemented yet. This is the reason for the conditional compilation commands you see. The definition of these environment variables is done in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Makefile) file. There you will find the line, such as:
 ```sh 
-MODEL=DIFFUSION_1R1C###################################### Possibilities: 'VERBOSE' / 'NON_VERBOSE'
+MODEL=DIFFUSION_1R1C ###################################### Possibilities: 'VERBOSE' / 'NON_VERBOSE'
+```
+In this case, `DIFFUSION_1R1C` is a variable of environment that will be passed as an option `-D${MODEL}` to the compiler `gcc` at the compilation step. Notice that when invoking the make file you can always change these definitions without explicitly modifying the makefile since it is the definition given at command line the one that will prevail:
+```console
+dalonso@vankampen92:~$  make MODEL=DIFFUSION V=NON_VERBOSE 
 ```
 
 
