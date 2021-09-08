@@ -234,7 +234,7 @@ So far we have prepared the code to do the job by allocating and initializing th
 #endif
 #endif
 ```  
-Some models (such as `DIFFUSION_1R1C_2D`, `DIFFUSION_DRAG`, and `DIFFUSION_VRG`) do not have a stochastic counter-part implemented yet. This is the reason for the conditional compilation commands you see there. 
+The functions `M_O_D_E_L( &Table )` and `M_O_D_E_L___S_T_O( &Table )` are the ones doing the real job. They are defined in [Model.c]() and [Some models (such as `DIFFUSION_1R1C_2D`, `DIFFUSION_DRAG`, and `DIFFUSION_VRG`) do not have a stochastic counter-part implemented yet. This is the reason for the conditional compilation commands you see there. 
 
 
 
