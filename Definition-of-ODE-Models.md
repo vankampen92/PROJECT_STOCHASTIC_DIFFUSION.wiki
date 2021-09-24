@@ -1,6 +1,6 @@
 # ODE systems
 
-This little notebook is just to summarize the different models that have been coded so far. For symplicity, I only show the part of the code where the ODE system itself is written. Other files are needed to numerically integrate the system. The ODE systems for each and every model are coded in separted files (`ODE_sys_DIFFUSION*.c`) in the directory:
+This is just to summarize the different models that have been coded so far. For symplicity, I only show the part of the code where the ODE system itself is written. Other files are needed to numerically integrate the system. The ODE systems for each and every model are coded in separted files (`ODE_sys_DIFFUSION*.c`) in the directory:
 
 `
 ~/PROJECT_STOCHASTIC_DIFFUSION/Definition_Numerical_Integration/ODE_Definitions/
