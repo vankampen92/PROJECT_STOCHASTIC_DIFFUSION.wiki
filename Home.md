@@ -44,7 +44,7 @@ Then, there is the conditional call to the function that reads parameters from t
 
 Except in some rare cases, I use the prescription of one main file per working sub-directory. A working sub-directory will contain files to be compiled, linked, and executed. In any such sub-directory where there is a main function, there will be always the following accompanying files: 
 
-- makeflie
+- makefile
 - main.c
 - global.h
 - extern.h
@@ -234,7 +234,7 @@ So far we have prepared the code to do the job by allocating and initializing th
 #endif
 #endif
 ```  
-Here the code calls the functions `M_O_D_E_L( &Table )` and `M_O_D_E_L___S_T_O( &Table )`, which are the ones doing the real job. They are defined in [MODEL.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/MODEL.c) and [MODEL_STO.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/MODEL_STO.c) files, respectively. As commented before, these functions only take as an input argument a pointer to `Table`. Some models (such as `DIFFUSION_1R1C_2D`, `DIFFUSION_DRAG`, and `DIFFUSION_VRG`) do not have a stochastic counter-part implemented yet. This is the reason for the conditional compilation commands you see. The definition of these environment variables is done in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Makefile) file. There you will find the line, such as:
+Different models are defined in this [directory](). A summary can be found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/ODE_Model_Definitions). Here the code calls the functions `M_O_D_E_L( &Table )` and `M_O_D_E_L___S_T_O( &Table )`, which are the ones doing the real job. They are defined in [MODEL.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/MODEL.c) and [MODEL_STO.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/MODEL_STO.c) files, respectively. As commented before, these functions only take as an input argument a pointer to `Table`. Some models (such as `DIFFUSION_1R1C_2D`, `DIFFUSION_DRAG`, and `DIFFUSION_VRG`) do not have a stochastic counter-part implemented yet. This is the reason for the conditional compilation commands you see. The definition of these environment variables is done in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Makefile) file. There you will find the line, such as:
 ```sh 
 MODEL=DIFFUSION_1R1C ######################################
 ```
