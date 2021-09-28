@@ -1,6 +1,6 @@
 # ODE systems
 
-This is just to summarize the different models that have been coded so far. For symplicity, I only show the part of the code where the ODE system itself is written. Other files are needed to numerically integrate the system. In order to build the code to conduct numerical integrations, please go to this [directory](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION), and then use the make utility to compile and link the code, and generated the executable file. Please, remember to define the environment variable `MODEL` accordingly for each particular model (see `MODEL` parenthetically below). The ODE systems for each and every model are coded in separated files (`ODE_sys_DIFFUSION*.c`) in this [directory](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/). As you will see here, every model is defined as a reaction-diffusion model, where, in a first loop, the `REACTION` subsystem is calculated, and then, in a 2nd loop, the `DIFFUSION` component is added.  
+This is just to summarize the different models that I have coded so far. For simplicity, I only show the part of the code where the ODE system itself is written. Other files are needed to numerically integrate the system. In order to build the code to conduct numerical integrations, please go to this [directory](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION), and then use the make utility to compile and link the code, and generated the executable file. Please, remember to define the environment variable `MODEL` accordingly for each particular model (see `MODEL` parenthetically below). For each and every model, the ODE systems are coded in separated files (`ODE_sys_DIFFUSION_[MODEL].c`) in this [directory](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/). As you will see here, every model is defined as a reaction-diffusion model, where, in a first loop, the `REACTION` subsystem is calculated, and then, in a 2nd loop, the `DIFFUSION` component is added.  
 
 ### No reaction, only diffusion 
 (MODEL=DIFFUSION)
@@ -15,7 +15,6 @@ File: `ODE_sys_DIFFUSION.c`. Only the relevant lines representing the ODE system
   
   n= 0; 
   for (j=0; j<Table->No_of_CELLS; j++) { 
-   
     for(i=0; i<Sp; i++) { 
       dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, 0, j) * y[n];;
       n++;
@@ -32,7 +31,6 @@ File: `ODE_sys_DIFFUSION_IBD.c`. Only the relevant lines representing the ODE sy
 ```c 
   n= 0; 
   for (j=0; j<Table->No_of_CELLS; j++) { 
-
     for(i=0; i<Sp; i++) {
       dydt[n] = Table->Lambda + Table->Beta*y[n] - Table->Delta*y[n]; 
       n++
@@ -41,7 +39,6 @@ File: `ODE_sys_DIFFUSION_IBD.c`. Only the relevant lines representing the ODE sy
 
   n= 0; 
   for (j=0; j<Table->No_of_CELLS; j++) { 
-   
     for(i=0; i<Sp; i++) { 
       dydt[n] += In_Mu(Table, i, 0, j, y) - Out_Mu_Per_Capita(Table, 0, j) * y[n];;
       n++;
@@ -65,7 +62,6 @@ File: `ODE_sys_DIFFUSION_S_RESOURCES.c`. Only the relevant lines representing th
        
   n= 0; 
   for (j=0; j<Table->No_of_CELLS; j++) { 
-   
     for(i=0; i<Sp; i++) { 
       dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, i, j) * y[n];;
       n++;
@@ -83,7 +79,6 @@ The model File: `ODE_sys_DIFFUSION_1R1C.c`. This is system corresponds to our in
   K_R = (double)Table->K_R; 
 
   for (j=0; j<Table->No_of_CELLS; j++) {
-
     R   = j*Table->LOCAL_STATE_VARIABLES + Table->R;
     A   = j*Table->LOCAL_STATE_VARIABLES + Table->A;
     RA  = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
@@ -101,7 +96,6 @@ The model File: `ODE_sys_DIFFUSION_1R1C.c`. This is system corresponds to our in
   if( Table->No_of_CELLS > 1) {   
     n= 0; 
     for (j=0; j<Table->No_of_CELLS; j++) { 
-      
       for(i=0; i<Table->LOCAL_STATE_VARIABLES; i++) { 
 	dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, i, j) * y[n];;
 	n++;
@@ -119,7 +113,6 @@ The model File: `ODE_sys_DIFFUSION_MR.c`. This is system corresponds to the inte
   K_R = (double)Table->K_R; 
 
    for (j=0; j<Table->No_of_CELLS; j++) {
-
     R   = j*Table->LOCAL_STATE_VARIABLES + Table->R;
     A   = j*Table->LOCAL_STATE_VARIABLES + Table->A;
     RA  = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
@@ -135,7 +128,6 @@ The model File: `ODE_sys_DIFFUSION_MR.c`. This is system corresponds to the inte
   if( Table->No_of_CELLS > 1) {   
     n= 0; 
     for (j=0; j<Table->No_of_CELLS; j++) { 
-      
       for(i=0; i<Table->LOCAL_STATE_VARIABLES; i++) { 
 	dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, i, j) * y[n];;
 	n++;
@@ -153,7 +145,6 @@ The model File: `ODE_sys_DIFFUSION_1R1C_2D.c`. This is system corresponds to the
   K_R = (double)Table->K_R; 
 
   for (j=0; j<Table->No_of_CELLS; j++) {
-
     R   = j*Table->LOCAL_STATE_VARIABLES + Table->R;
     A   = j*Table->LOCAL_STATE_VARIABLES + Table->A;
 
@@ -167,7 +158,6 @@ The model File: `ODE_sys_DIFFUSION_1R1C_2D.c`. This is system corresponds to the
   if(Table->No_of_CELLS > 1) { 
     n= 0; 
     for (j=0; j<Table->No_of_CELLS; j++) { 
-      
       for(i=0; i<Table->LOCAL_STATE_VARIABLES; i++) { 
 	dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, i, j) * y[n];;
 	n++;
@@ -186,7 +176,6 @@ The model File: `ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c`. This is system corresponds
   K_R = (double)Table->K_R;
     
   for (j=0; j<Table->No_of_CELLS; j++) {
-
     R   = j*Table->LOCAL_STATE_VARIABLES + Table->R;
     A   = j*Table->LOCAL_STATE_VARIABLES + Table->A;
     RA  = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
@@ -206,7 +195,6 @@ The model File: `ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c`. This is system corresponds
   if(Table->No_of_CELLS > 1) { 
     n= 0; 
     for (j=0; j<Table->No_of_CELLS; j++) { 
-      
       for(i=0; i<Table->LOCAL_STATE_VARIABLES; i++) { 
 	dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, i, j) * y[n];;
 	n++;
@@ -238,7 +226,6 @@ The model File: `ODE_sys_DIFFUSION_1RnC_E.c`. This system corresponds to an exte
   p_2 = Table->p_2; 
   
   for (j=0; j<Table->No_of_CELLS; j++) {
-
     R      = j*Table->LOCAL_STATE_VARIABLES + Table->R;
 
     for(n=0; n<Table->N_E; n++) {
@@ -318,7 +305,6 @@ The model File: `ODE_sys_DIFFUSION_1RnC_E.c`. This system corresponds to an exte
   
   n= 0; 
   for (j=0; j<Table->No_of_CELLS; j++) { 
-    
     for(i=0; i<Table->LOCAL_STATE_VARIABLES; i++) { 
       dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, i, j) * y[n];;
       n++;
@@ -338,7 +324,6 @@ The model File: `ODE_sys_DIFFUSION_HII_2D.c`. This is system isolates the feedin
   K_R = (double)Table->K_R; 
 
   for (j=0; j<Table->No_of_CELLS; j++) {
-
     A    = j*Table->LOCAL_STATE_VARIABLES + Table->A;
     RA   = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
 
@@ -350,7 +335,6 @@ The model File: `ODE_sys_DIFFUSION_HII_2D.c`. This is system isolates the feedin
   if(Table->No_of_CELLS > 1) { 
     n= 0; 
     for (j=0; j<Table->No_of_CELLS; j++) { 
-      
       for(i=0; i<Table->LOCAL_STATE_VARIABLES; i++) { 
 	dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, i, j) * y[n];;
 	n++;
@@ -362,7 +346,7 @@ The model File: `ODE_sys_DIFFUSION_HII_2D.c`. This is system isolates the feedin
 
 ## Dragonera Island Trophic Models
 
-These models represent the trophic interaction between vegetation, rats, and gulls in Dragonera island. The models were developed for the Master's degree dissertation of Adrea Rodriguez under the supervision of Dani Oro and Josep Sardanyes.
+These models represent, in as simplified way, the trophic interaction between vegetation, rats, and gulls in Dragonera island. The models were developed for the Master's degree dissertation of Adrea Rodriguez under the supervision of Dani Oro and Josep Sardanyes.
 
 ### MODEL 1: Vegetation and Gulls DO NOT compete for space
 (MODEL=DIFFUSION_DRAG)
@@ -373,7 +357,6 @@ The model File: `ODE_sys_DIFFUSION_DRAG.c`. Only the relevant lines representing
    K_R = (double)Table->K_R; 
 
   for (j=0; j<Table->No_of_CELLS; j++) {
-
     V   = j*Table->LOCAL_STATE_VARIABLES + Table->V;
     R   = j*Table->LOCAL_STATE_VARIABLES + Table->R;
     G   = j*Table->LOCAL_STATE_VARIABLES + Table->G;
@@ -383,13 +366,11 @@ The model File: `ODE_sys_DIFFUSION_DRAG.c`. Only the relevant lines representing
     dydt[R] = Table->Lambda_C_0*K_R         + Table->Theta_C*Table->Alpha_C_0 *y[V]/K_R *y[R]         - Table->Delta_C_0 *y[R];
 
     dydt[G] = Table->Lambda_C_1 *(K_R-y[V]) + Table->Beta_C *(K_R -y[V])/K_R* y[G]                    - Table->Delta_C_1 *y[G];
-
   }
 
   if( Table->No_of_CELLS > 1) {   
     n= 0; 
     for (j=0; j<Table->No_of_CELLS; j++) { 
-   
       for(i=0; i<Table->LOCAL_STATE_VARIABLES; i++) { 
       dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, i, j) * y[n];;
       n++;
@@ -407,7 +388,6 @@ The model File: `ODE_sys_DIFFUSION_VRG.c`. Only the relevant lines representing 
    K_R = (double)Table->K_R; 
 
   for (j=0; j<Table->No_of_CELLS; j++) {
-
     V   = j*Table->LOCAL_STATE_VARIABLES + Table->V;
     R   = j*Table->LOCAL_STATE_VARIABLES + Table->R;
     G   = j*Table->LOCAL_STATE_VARIABLES + Table->G;
@@ -417,18 +397,15 @@ The model File: `ODE_sys_DIFFUSION_VRG.c`. Only the relevant lines representing 
     dydt[R] = Table->Lambda_C_0*K_R         + Table->Theta_C*Table->Alpha_C_0 *y[V]/K_R *y[R]         - Table->Delta_C_0 *y[R];
 
     dydt[G] = Table->Lambda_C_1 *(K_R-y[V]-y[G]) + Table->Beta_C *(K_R-y[V]-y[G])/K_R* y[G]           - Table->Delta_C_1 *y[G];
-
   }
 
   if( Table->No_of_CELLS > 1) {   
     n= 0; 
     for (j=0; j<Table->No_of_CELLS; j++) { 
-   
       for(i=0; i<Table->LOCAL_STATE_VARIABLES; i++) { 
-      dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, i, j) * y[n];;
-      n++;
+         dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, i, j) * y[n];;
+         n++;
       }
     }
   }
-  
 ```
