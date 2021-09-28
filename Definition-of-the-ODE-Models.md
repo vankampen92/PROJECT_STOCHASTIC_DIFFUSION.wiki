@@ -112,7 +112,7 @@ The model File: `ODE_sys_DIFFUSION_MR.c`. This is system corresponds to the inte
 ```c 
   K_R = (double)Table->K_R; 
 
-   for (j=0; j<Table->No_of_CELLS; j++) {
+  for (j=0; j<Table->No_of_CELLS; j++) {
     R   = j*Table->LOCAL_STATE_VARIABLES + Table->R;
     A   = j*Table->LOCAL_STATE_VARIABLES + Table->A;
     RA  = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
