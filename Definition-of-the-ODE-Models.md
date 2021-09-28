@@ -20,7 +20,6 @@ File: `ODE_sys_DIFFUSION.c`. Only the relevant lines representing the ODE system
       n++;
     }
   }
-
 ```
 
 ### Immigration, birth and death,  and diffusion 
@@ -122,7 +121,6 @@ The model File: `ODE_sys_DIFFUSION_MR.c`. This is system corresponds to the inte
     dydt[A] = Table->Lambda_C_0 -Table->Delta_C_0 *y[A] +2.0*Table->Nu_C_0 *y[RA] -Table->Alpha_C_0 *y[R]/K_R *y[A] ;
 
     dydt[RA] = Table->Alpha_C_0 *y[R]/K_R *y[A] -Table->Nu_C_0*y[RA] ;
-
   }
 
   if( Table->No_of_CELLS > 1) {   
