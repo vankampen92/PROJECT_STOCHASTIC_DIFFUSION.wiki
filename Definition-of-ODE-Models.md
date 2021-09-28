@@ -215,7 +215,7 @@ The model File: `ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c`. This is system corresponds
   }
 ```
 
-### Resource and consumer dynamics where the latter accumulate energy
+### Resource and consumer dynamics with energy structure in the consumer population
 (MODEL=DIFFUSION_1RnC_E)
 
 The model File: `ODE_sys_DIFFUSION_1RnC_E.c`. This system corresponds to an extension of Beddington-DeAngelis dynamics with energy levels for consumers. Consumers can handle resources and interact as the accumulate energy for reproduction and maintenance. Only the relevant lines representing the ODE system are shown:
