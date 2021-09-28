@@ -332,7 +332,7 @@ The model File: `ODE_sys_DIFFUSION_1RnC_E.c`. This system corresponds to an exte
 ### 2D resource and consumer feeding dynamics with formation of handling consumers
 (MODEL=DIFFUSION_HII_2D)
 
-The model File: `ODE_sys_DIFFUSION_HII_2D.c`. This is system corresponds to feeding dynamics of a consumer population with Holling Type II funcional response.  Only the relevant lines representing the ODE system are shown:
+The model File: `ODE_sys_DIFFUSION_HII_2D.c`. This is system isolates the feeding dynamics of a consumer population with Holling Type II functional response.  Only the relevant lines representing the ODE system are shown:
 
  ```c
   K_R = (double)Table->K_R; 
