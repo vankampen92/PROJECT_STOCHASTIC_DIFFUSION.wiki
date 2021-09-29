@@ -22,14 +22,7 @@ File: `ODE_sys_DIFFUSION.c`. Only the relevant lines representing the ODE system
   }
 ```
 
-The system represents $S$ species that can diffuse (or jump) between N different local patches. The matrix representing migration connections between patches is $\mu_{kj}$. The corresponding dynamic system is made up by sets of N equations, one for each of the species in the system, from $i=1, \dots, S$ 
-
-$$
-\begin{alignat*}{3}
-	\frac{dY_{ij}}{dt} && \quad = \quad &&\sum_{k=1}^{N} \mu_{jk} Y_{ik} - \left(\sum_{k=1}^{N} \mu_{kj}\right) \, Y_{ij}\\
-                       && j = 1, \dots, N
-\end{alignat*}
-$$
+The system represents S species that can diffuse (or jump) between N different local patches. A matrix represents migration connections between patches. The corresponding dynamic system is made up by sets of N equations, one set for each of the species in the system, from i=1 to S. 
 
 ### Immigration, birth and death,  and diffusion 
 (MODEL=DIFFUSION_IBD)
