@@ -5,7 +5,7 @@ This is just to summarize the different models that I have coded so far. For sim
 ### No reaction, only diffusion 
 (MODEL=DIFFUSION)
 
-File: `ODE_sys_DIFFUSION.c`. Only the relevant lines representing the ODE system are shown:
+File: [`ODE_sys_DIFFUSION.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION.c). Only the relevant lines representing the ODE system are shown:
  
 ```c 
   n= 0; 
