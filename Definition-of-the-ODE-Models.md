@@ -27,7 +27,7 @@ The system represents S (`Sp`) species that can diffuse (or jump) between N diff
 ### Immigration, birth and death,  and diffusion 
 (MODEL=DIFFUSION_IBD)
 
-File: `ODE_sys_DIFFUSION_IBD.c`. Only the relevant lines representing the ODE system are shown:
+File: [`ODE_sys_DIFFUSION_IBD.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_IBD.c). Only the relevant lines representing the ODE system are shown:
  
 ```c 
   n= 0; 
@@ -50,7 +50,7 @@ File: `ODE_sys_DIFFUSION_IBD.c`. Only the relevant lines representing the ODE sy
 ### Immigration, and death of multiples species, and diffusion 
 (MODEL=DIFFUSION_S_RESOURCES)
 
-File: `ODE_sys_DIFFUSION_S_RESOURCES.c`. Only the relevant lines representing the ODE system are shown:
+File: [`ODE_sys_DIFFUSION_S_RESOURCES.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_S_RESOURCES.c). Only the relevant lines representing the ODE system are shown:
  
 ```c 
   n= 0; 
@@ -74,7 +74,7 @@ File: `ODE_sys_DIFFUSION_S_RESOURCES.c`. Only the relevant lines representing th
 ### 4D resource and consumer dynamics with formation of handling consumers and interacting complexes 
 (MODEL=DIFFUSION_1R1C)
 
-The model File: `ODE_sys_DIFFUSION_1R1C.c`. This is system corresponds to our interpretation of Beddington-DeAngelis consumer-resource model with formation of complexes or triplets, as it was published in the Entropy paper. Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_1R1C.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_1R1C.c). This is system corresponds to our interpretation of Beddington-DeAngelis consumer-resource model with formation of complexes or triplets, as it was published in the Entropy paper. Only the relevant lines representing the ODE system are shown:
 
 ```c 
   K_R = (double)Table->K_R; 
@@ -108,7 +108,7 @@ The model File: `ODE_sys_DIFFUSION_1R1C.c`. This is system corresponds to our in
 ### 3D resource and consumer dynamics with formation of handling consumers
 (MODEL=DIFFUSION_MR)
 
-The model File: `ODE_sys_DIFFUSION_MR.c`. This is system corresponds to the interpretation of the MacArthur-Rosenzweig consumer-resource model, the one published in the Entropy paper. Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_MR.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_MR.c). This is system corresponds to the interpretation of the MacArthur-Rosenzweig consumer-resource model, the one published in the Entropy paper. Only the relevant lines representing the ODE system are shown:
  
 ```c 
   K_R = (double)Table->K_R; 
@@ -139,7 +139,7 @@ The model File: `ODE_sys_DIFFUSION_MR.c`. This is system corresponds to the inte
 ### 2D resource and consumer dynamics with formation of handling consumers
 (MODEL=DIFFUSION_1R1C_2D)
 
-The model File: `ODE_sys_DIFFUSION_1R1C_2D.c`. This is system corresponds to the MacArthur-Rosenzweig consumer-resource model as it was conceived by the authors back in the seventies. Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_1R1C_2D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_1R1C_2D.c). This is system corresponds to the MacArthur-Rosenzweig consumer-resource model as it was conceived by the authors back in the seventies. Only the relevant lines representing the ODE system are shown:
  
 ```c 
   K_R = (double)Table->K_R; 
@@ -169,7 +169,7 @@ The model File: `ODE_sys_DIFFUSION_1R1C_2D.c`. This is system corresponds to the
 ### 4D resource and consumer dynamics with formation of handling consumers
 (MODEL=DIFFUSION_1R1C_2D_STO_4D)
 
-The model File: `ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c`. This is system corresponds to the typical MacArthur-Rosenzweig consumer-resource model as it was conceived by the authors back in the seventies, but with the addition of two dummy dimensions to make it comparable with stochastic simulations of the full DIFFUSION_1R1C model. In that way, the same code can handle the the deterministic MacArthur-Rosenzweig classic 2D model and the stochastic simulations for the full 4D DIFFUSION_1R1C model. Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c). This is system corresponds to the typical MacArthur-Rosenzweig consumer-resource model as it was conceived by the authors back in the seventies, but with the addition of two dummy dimensions to make it comparable with stochastic simulations of the full DIFFUSION_1R1C model. In that way, the same code can handle the the deterministic MacArthur-Rosenzweig classic 2D model and the stochastic simulations for the full 4D DIFFUSION_1R1C model. Only the relevant lines representing the ODE system are shown:
 
 
 ```c
@@ -206,7 +206,7 @@ The model File: `ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c`. This is system corresponds
 ### Resource and consumer dynamics with energy structure in the consumer population
 (MODEL=DIFFUSION_1RnC_E)
 
-The model File: `ODE_sys_DIFFUSION_1RnC_E.c`. This system corresponds to an extension of Beddington-DeAngelis dynamics with energy levels for consumers. Consumers can handle resources and interact as the accumulate energy for reproduction and maintenance. Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_1RnC_E.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_1RnC_E.c). This system corresponds to an extension of Beddington-DeAngelis dynamics with energy levels for consumers. Consumers can handle resources and interact as the accumulate energy for reproduction and maintenance. Only the relevant lines representing the ODE system are shown:
 
 ```c
   Sp = Table->No_of_RESOURCES;
@@ -318,7 +318,7 @@ The model File: `ODE_sys_DIFFUSION_1RnC_E.c`. This system corresponds to an exte
 ### 2D resource and consumer feeding dynamics with formation of handling consumers
 (MODEL=DIFFUSION_HII_2D)
 
-The model File: `ODE_sys_DIFFUSION_HII_2D.c`. This is system isolates the feeding dynamics of a consumer population with Holling Type II functional response.  Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_HII_2D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_HII_2D.c). This is system isolates the feeding dynamics of a consumer population with Holling Type II functional response.  Only the relevant lines representing the ODE system are shown:
 
  ```c
   K_R = (double)Table->K_R; 
@@ -351,7 +351,7 @@ These models represent, in as simplified way, the trophic interaction between ve
 ### MODEL 1: Vegetation and Gulls DO NOT compete for space
 (MODEL=DIFFUSION_DRAG)
 
-The model File: `ODE_sys_DIFFUSION_DRAG.c`. Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_DRAG.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_DRAG.c). Only the relevant lines representing the ODE system are shown:
 
 ```c
    K_R = (double)Table->K_R; 
@@ -382,7 +382,7 @@ The model File: `ODE_sys_DIFFUSION_DRAG.c`. Only the relevant lines representing
 ### MODEL 2: Vegetation and Gulls DO compete for space
 (MODEL=DIFFUSION_VRG)
 
-The model File: `ODE_sys_DIFFUSION_VRG.c`. Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_VRG.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_VRG.c). Only the relevant lines representing the ODE system are shown:
 
 ```c
    K_R = (double)Table->K_R; 
