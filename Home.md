@@ -273,5 +273,7 @@ As you see, the rest of the code saves a table of parameters in LaTeX format and
   printf("\nEnd of progam\n");
   return (0);
 ```
+# Code compilation example
 
+# Code execution example
 
