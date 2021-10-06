@@ -70,7 +70,7 @@ File: [`ODE_sys_DIFFUSION_S_RESOURCES.c`](https://github.com/vankampen92/PROJECT
   }
 ```
 
-## Consumer Resource Models with diffusion
+## Consumer Resource Models with Diffusion
 ### 4D resource and consumer dynamics with formation of handling consumers and interacting complexes 
 (MODEL=DIFFUSION_1R1C)
 
