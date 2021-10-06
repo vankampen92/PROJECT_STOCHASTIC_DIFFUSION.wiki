@@ -22,7 +22,7 @@ File: [`ODE_sys_DIFFUSION.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_
   }
 ```
 
-The system represents S (`Sp`) species that can diffuse (or jump) between N different local patches (`Table->No_of_CELLS`). A matrix represents migration connections between patches. The corresponding dynamic system is made up by sets of N equations, one set for each of the species in the system, from i=1 to S. 
+The system represents S (`Sp`) species that can diffuse (or jump) between N different local patches (`Table->No_of_CELLS`). A matrix represents migration connections between patches. The corresponding dynamic system is made up by sets of S equations, one set for each of the local populations or cells in the system, from j=1 to N. 
 
 ### Immigration, birth and death,  and diffusion 
 (MODEL=DIFFUSION_IBD)
