@@ -70,7 +70,7 @@ File: [`ODE_sys_DIFFUSION_S_RESOURCES.c`](https://github.com/vankampen92/PROJECT
   }
 ```
 
-## Consumer Resource Models with Diffusion
+## Consumer-resource models with diffusion
 ### 4D resource and consumer dynamics with formation of handling consumers and interacting complexes 
 (MODEL=DIFFUSION_1R1C)
 
@@ -105,7 +105,7 @@ The model File: [`ODE_sys_DIFFUSION_1R1C.c`](https://github.com/vankampen92/PROJ
   }
 ```
 
-### 3D resource and consumer dynamics with formation of handling consumers
+### 3D resource-consumer dynamics with formation of handling consumers
 (MODEL=DIFFUSION_MR)
 
 The model File: [`ODE_sys_DIFFUSION_MR.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_MR.c). This is system corresponds to the interpretation of the MacArthur-Rosenzweig consumer-resource model, the one published in the Entropy paper. Only the relevant lines representing the ODE system are shown:
@@ -136,7 +136,7 @@ The model File: [`ODE_sys_DIFFUSION_MR.c`](https://github.com/vankampen92/PROJEC
   }
 ```
 
-### 2D resource and consumer dynamics with formation of handling consumers
+### 2D resource-consumer dynamics with formation of handling consumers
 (MODEL=DIFFUSION_1R1C_2D)
 
 The model File: [`ODE_sys_DIFFUSION_1R1C_2D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_1R1C_2D.c). This is system corresponds to the MacArthur-Rosenzweig consumer-resource model as it was conceived by the authors back in the seventies. Only the relevant lines representing the ODE system are shown:
@@ -166,7 +166,7 @@ The model File: [`ODE_sys_DIFFUSION_1R1C_2D.c`](https://github.com/vankampen92/P
   }
 ```
 
-### 4D resource and consumer dynamics with formation of handling consumers
+### 4D resource-consumer dynamics with formation of handling consumers
 (MODEL=DIFFUSION_1R1C_2D_STO_4D)
 
 The model File: [`ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c). This is system corresponds to the typical MacArthur-Rosenzweig consumer-resource model as it was conceived by the authors back in the seventies, but with the addition of two dummy dimensions to make it comparable with stochastic simulations of the full DIFFUSION_1R1C model. In that way, the same code can handle the the deterministic MacArthur-Rosenzweig classic 2D model and the stochastic simulations for the full 4D DIFFUSION_1R1C model. Only the relevant lines representing the ODE system are shown:
@@ -203,7 +203,7 @@ The model File: [`ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c`](https://github.com/vankam
   }
 ```
 
-### Resource and consumer dynamics with energy structure in the consumer population
+### Resource-consumer dynamics with energy structure in the consumer population
 (MODEL=DIFFUSION_1RnC_E)
 
 The model File: [`ODE_sys_DIFFUSION_1RnC_E.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_1RnC_E.c). This system corresponds to an extension of Beddington-DeAngelis dynamics with energy levels for consumers. Consumers can handle resources and interact as the accumulate energy for reproduction and maintenance. Only the relevant lines representing the ODE system are shown:
@@ -315,7 +315,7 @@ The model File: [`ODE_sys_DIFFUSION_1RnC_E.c`](https://github.com/vankampen92/PR
   free(ARA); free(A); free(RA); 
  ``` 
 
-### 2D resource and consumer feeding dynamics with formation of handling consumers
+### 2D resource-consumer feeding dynamics with formation of handling consumers
 (MODEL=DIFFUSION_HII_2D)
 
 The model File: [`ODE_sys_DIFFUSION_HII_2D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_HII_2D.c). This is system isolates the feeding dynamics of a consumer population with Holling Type II functional response.  Only the relevant lines representing the ODE system are shown:
@@ -344,7 +344,7 @@ The model File: [`ODE_sys_DIFFUSION_HII_2D.c`](https://github.com/vankampen92/PR
   
 ```
 
-## Dragonera Island Trophic Models
+## Dragonera island trophic models
 
 These models represent, in as simplified way, the trophic interaction between vegetation, rats, and gulls in Dragonera island. The models were developed for the Master's degree dissertation of Adrea Rodriguez under the supervision of Dani Oro and Josep Sardanyes.
 
