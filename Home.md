@@ -40,7 +40,7 @@ The definition of these structures is given in the super-super-header file, MODE
 
 After all that, it comes the inclusion of file (default.c), which assigns the default values for the variables of command line parameters. Those parameters not assigned at the command line will be left with these default values. 
 
-Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(argc,argv)`), which is done, of course, only in case there are parameters to read. When the main code read the string of command line parameters, this function assigns the values to the correct model parameters. In addition, a similar function `argumentControl_fprintf(argc,argv)`, if called,  saves the current command line string you used to run the program for your records. 
+Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(argc,argv)`), which is done, of course, only in case there are parameters to read. When the main code read the string of command line parameters, this function assigns the values to the correct model parameters. In addition, a similar function (`argumentControl_fprintf(argc,argv)`), if called,  saves the current command line string you used to run the program for your records. 
 
 Except in some rare cases, I use the prescription of one main file per working sub-directory. A working sub-directory will contain files to be compiled, linked, and executed. In any such sub-directory where there is a main function, there will be always the following accompanying files: 
 
