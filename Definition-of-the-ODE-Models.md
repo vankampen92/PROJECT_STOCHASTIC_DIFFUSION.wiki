@@ -348,7 +348,7 @@ The model File: [`ODE_sys_DIFFUSION_HII_2D.c`](https://github.com/vankampen92/PR
 
 These models represent, in as simplified way, the trophic interaction between vegetation, rats, and gulls in Dragonera island. The models were developed for the Master's degree dissertation of Adrea Rodriguez under the supervision of Dani Oro and Josep Sardanyes.
 
-### MODEL 1: Vegetation and Gulls DO NOT compete for space
+### MODEL 1: Vegetation and gulls DO NOT compete for space
 (MODEL=DIFFUSION_DRAG)
 
 The model File: [`ODE_sys_DIFFUSION_DRAG.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_DRAG.c). Only the relevant lines representing the ODE system are shown:
@@ -379,7 +379,7 @@ The model File: [`ODE_sys_DIFFUSION_DRAG.c`](https://github.com/vankampen92/PROJ
   }
 ```
 
-### MODEL 2: Vegetation and Gulls DO compete for space
+### MODEL 2: Vegetation and gulls DO compete for space
 (MODEL=DIFFUSION_VRG)
 
 The model File: [`ODE_sys_DIFFUSION_VRG.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_VRG.c). Only the relevant lines representing the ODE system are shown:
