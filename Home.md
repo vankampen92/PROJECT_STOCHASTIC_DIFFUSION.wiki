@@ -36,11 +36,11 @@ Most main functions rely on:
 * Time, a structure of Time_Control type. 
 * Time_Dependence, a structure of Time_Dependence_Control type. 
 
-The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls a whole bunch of project compilation/build parameters and, and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure. `P_ARG` is defined in the file global.h, and collects the pointer to the variable `Table` of type `Parameter_Table`. This pointer is then a global variable, which will be only used by the `ArgumentControl(...)` function. 
+The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls a whole bunch of project compilation/build parameters and, and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure. `P_ARG` is defined in the file global.h, and collects the pointer to the variable `Table` of type `Parameter_Table`. This pointer is then a global variable, which here will be only used by the `ArgumentControl(...)` function, but would be accessible by any function throughout the code.  
 
 After all that, it comes the inclusion of file (default.c), which assigns the default values for the variables of command line parameters. Those parameters not assigned at the command line will be left with these default values. 
 
-Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(...)`), which is done, of course, only in case there are parameters to read. 
+Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(...)`), which is done, of course, only in case there are parameters to read. When the main code read the string of command line parameters, this function assigns the values to the correct model parameters. In addition, a similar function `argumentControl_fprintf(...)`, if called,  saves the command line string for your records. 
 
 Except in some rare cases, I use the prescription of one main file per working sub-directory. A working sub-directory will contain files to be compiled, linked, and executed. In any such sub-directory where there is a main function, there will be always the following accompanying files: 
 
