@@ -71,7 +71,7 @@ File: [`ODE_sys_DIFFUSION_S_RESOURCES.c`](https://github.com/vankampen92/PROJECT
 ```
 
 ## Consumer-resource models with diffusion
-### 4D resource and consumer dynamics with formation of handling consumers and interacting complexes 
+### 4D resource and consumer dynamics with formation of handling consumers and interacting complexes between consumers 
 (MODEL=DIFFUSION_1R1C)
 
 The model File: [`ODE_sys_DIFFUSION_1R1C.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_1R1C.c). This is system corresponds to our interpretation of Beddington-DeAngelis consumer-resource model with formation of complexes or triplets, as it was published in the Entropy paper. Only the relevant lines representing the ODE system are shown:
