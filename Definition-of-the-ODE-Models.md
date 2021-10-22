@@ -105,7 +105,7 @@ The model File: [`ODE_sys_DIFFUSION_1R1C.c`](https://github.com/vankampen92/PROJ
   }
 ```
 
-### 3D resource-consumer dynamics with formation of handling consumers
+### 3D resource-consumer dynamics with formation of handling consumers  
 (MODEL=DIFFUSION_MR)
 
 The model File: [`ODE_sys_DIFFUSION_MR.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_MR.c). This is system corresponds to the interpretation of the MacArthur-Rosenzweig consumer-resource model, the one published in the Entropy paper. Only the relevant lines representing the ODE system are shown:
@@ -136,7 +136,7 @@ The model File: [`ODE_sys_DIFFUSION_MR.c`](https://github.com/vankampen92/PROJEC
   }
 ```
 
-### 2D resource-consumer dynamics with formation of handling consumers
+### 2D resource-consumer dynamics with formation of handling consumers (MacArthur-Rosenzweig model)
 (MODEL=DIFFUSION_1R1C_2D)
 
 The model File: [`ODE_sys_DIFFUSION_1R1C_2D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_1R1C_2D.c). This is system corresponds to the MacArthur-Rosenzweig consumer-resource model as it was conceived by the authors back in the seventies. Only the relevant lines representing the ODE system are shown:
@@ -166,11 +166,10 @@ The model File: [`ODE_sys_DIFFUSION_1R1C_2D.c`](https://github.com/vankampen92/P
   }
 ```
 
-### 4D resource-consumer dynamics with formation of handling consumers
+### 4D resource-consumer dynamics with formation of handling consumers (MacArthur-Rosenzweig model)
 (MODEL=DIFFUSION_1R1C_2D_STO_4D)
 
-The model File: [`ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c). This is system corresponds to the typical MacArthur-Rosenzweig consumer-resource model as it was conceived by the authors back in the seventies, but with the addition of two dummy dimensions to make it comparable with stochastic simulations of the full DIFFUSION_1R1C model. In that way, the same code can handle the the deterministic MacArthur-Rosenzweig classic 2D model and the stochastic simulations for the full 4D DIFFUSION_1R1C model. Only the relevant lines representing the ODE system are shown:
-
+The model File: [`ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_1R1C_2D_STO_4D.c). This is system corresponds to the typical MacArthur-Rosenzweig consumer-resource model as it was conceived by the authors back in the seventies, but with the addition of two dummy dimensions to make it dimensional-compatible with stochastic simulations of the full 4D DIFFUSION_1R1C model. In that way, the same code can handle the the deterministic MacArthur-Rosenzweig classic 2D model and the stochastic simulations for the full 4D DIFFUSION_1R1C model. Only the relevant lines representing the ODE system are shown:
 
 ```c
   K_R = (double)Table->K_R;
