@@ -345,7 +345,7 @@ The model File: [`ODE_sys_DIFFUSION_HII_2D.c`](https://github.com/vankampen92/PR
 ### 3D resource-consumer as presented in [`Stollenberg etal 2017`](https://www.sciencedirect.com/science/article/pii/S1476945X16301143) 
 (MODEL=DIFFUSION_STOLLENBERG_3D)
 
-The model File: [`ODE_sys_DIFFUSION_STOLLENBERG_3D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_STOLLENBERG_3D.c). This system gives naturally rise to the MacArthur Rosenzweig (Hollling Type II) model as 2D limit under a time-scale separation argument.  Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_STOLLENBERG_3D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_STOLLENBERG_3D.c). This system gives naturally rise to the classic MacArthur Rosenzweig (Hollling Type II) model as a 2D model in a limit based on a time-scale separation argument.  Only the relevant lines representing the ODE system are shown:
 
  ```c
   K_R = (double)Table->K_R;
