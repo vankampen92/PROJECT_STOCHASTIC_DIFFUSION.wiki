@@ -349,18 +349,20 @@ The model File: [`ODE_sys_DIFFUSION_HII_2D.c`](https://github.com/vankampen92/PR
 The model File: [`ODE_sys_DIFFUSION_STOLLENBERG_3D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_STOLLENBERG_3D.c). This system gives naturally rise to the MacArthur Rosenzweig (Hollling Type II) model as 2D limit under a time-scale separation argument.  Only the relevant lines representing the ODE system are shown:
 
  ```c
-  K_R = (double)Table->K_R; 
+  K_R = (double)Table->K_R;
 
   for (j=0; j<Table->No_of_CELLS; j++) {
-    R    = j*Table->LOCAL_STATE_VARIABLES + Table->R;
-    A    = j*Table->LOCAL_STATE_VARIABLES + Table->A;
-    RA   = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
 
-    dydt[R]  = -Table->Alpha_C_0 *y_R/K_R *y[A] + Table->Nu_C_0*y[RA];
-    
-    dydt[A]  = -Table->Alpha_C_0 *y_R/K_R *y[A] + Table->Nu_C_0*y[RA];
+    R   = j*Table->LOCAL_STATE_VARIABLES + Table->R;
+    A   = j*Table->LOCAL_STATE_VARIABLES + Table->A;
+    RA  = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
 
-    dydt[RA] = -Table->Nu_C_0*y[RA] + Table->Alpha_C_0 *y_R/K_R *y[A];
+    dydt[R] = -Table->Delta_R_0 *y[R] +Table->Lambda_R_0 *(K_R-y[R]) +Table->Beta_R *(K_R-y[R])/K_R *y[R] -Table->Alpha_C_0 *y[R]/K_R *y[A];
+
+    dydt[A] = -Table->Delta_C_0 *y[A] +Table->Nu_C_0 *y[RA] +Table->Lambda_C_0*y[RA] -Table->Alpha_C_0 *y[R]/K_R *y[A] ;
+
+    dydt[RA] = -Table->Deltal_C_0*y[RA] +Table->Alpha_C_0 *y[R]/K_R *y[A] -Table->Nu_C_0*y[RA] ;
+
   }
 
   if(Table->No_of_CELLS > 1) { 
