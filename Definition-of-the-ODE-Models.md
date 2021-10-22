@@ -359,7 +359,7 @@ The model File: [`ODE_sys_DIFFUSION_STOLLENBERG_3D.c`](https://github.com/vankam
 
     dydt[R] = -Table->Delta_R_0 *y[R] +Table->Lambda_R_0 *(K_R-y[R]) +Table->Beta_R *(K_R-y[R])/K_R *y[R] -Table->Alpha_C_0 *y[R]/K_R *y[A];
 
-    dydt[A] = -Table->Delta_C_0 *y[A] +Table->Nu_C_0 *y[RA] +Table->Lambda_C_0*y[RA] -Table->Alpha_C_0 *y[R]/K_R *y[A] ;
+    dydt[A] = -Table->Delta_C_0 *y[A] +Table->Nu_C_0 *y[RA] +Table->Beta_C*y[RA] -Table->Alpha_C_0 *y[R]/K_R *y[A] ;
 
     dydt[RA] = -Table->Deltal_C_0*y[RA] +Table->Alpha_C_0 *y[R]/K_R *y[A] -Table->Nu_C_0*y[RA] ;
 
