@@ -83,7 +83,7 @@ Identify, please, at least the following important directories:
 - [`./Library`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Library)
 - [`./Assign_Model_Variables`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Assign_Model_Variables)
 - [`./MODEL_CALCULATIONS`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS)
-- and several directories starting with `./Definition_*`
+- and several directories starting with [`./Definition_*`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master)
 
 Importantly, any included file starting with `include.*` will be found in the `./Include` sub-directory. These files do not include full independent functions, but only lines of code that are parsed at several points of the code. Most required libraries are compiled and built in different sub-directories of the `./Library` directory. Model variables change from model to model, so definitions and assignations are specifically made in `./Assing_Model_Variables` sub-directories for the different models considered. Finally, the execution of code to make different calculations, and make specific runs and simulations are made in `./MODEL_CALCULATIONS` sub-directories. 
 
