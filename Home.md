@@ -1,5 +1,9 @@
 The main objective of these Wiki pages is to give an overview of how my code is structured to address a common [problem](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/The-introduction-to-the-problem) in science. I will start with the description of the general structure of a typical main file. This will pave the way to introduce structures and functions in detail about the rest of the code.   
 
+Example of embedded equations:
+
+![\Large x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}](https://latex.codecogs.com/svg.latex?\Large&space;x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}) 
+
 # Main code example (main.c)
 
 A main code example can be found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/main.c). Most main files are only slight variation of this. I will copy-paste lines of code and explain them line per line from the the beginning of the `main.c` file up to the end. Some hyper links will give more details on every aspect of the code. 
