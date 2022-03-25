@@ -342,10 +342,10 @@ The model File: [`ODE_sys_DIFFUSION_HII_2D.c`](https://github.com/vankampen92/PR
   }  
 ```
 
-### 4D resource-consumer feeding dynamics with formation of handling consumers and consumer interaction
+### 3D resource-consumer feeding dynamics with formation of handling consumers and consumer interaction
 (MODEL=DIFFUSION_BD_3D)
 
-The model File: [`ODE_sys_DIFFUSION_BD_4D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_BD_4D.c). This system isolates the feeding dynamics of a consumer population with Beddington-DeAngelis type of functional response.  Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_BD_3D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_BD_3D.c). This system isolates the feeding dynamics of a consumer population with Beddington-DeAngelis type of functional response.  Only the relevant lines representing the ODE system are shown:
 
  ```c
   K_R = (double)Table->K_R; 
@@ -355,11 +355,11 @@ The model File: [`ODE_sys_DIFFUSION_BD_4D.c`](https://github.com/vankampen92/PRO
     RA   = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
     ARA  = j*Table->LOCAL_STATE_VARIABLES + Table->ARA;
 
-    dydt[A]  = -Table->Alpha_C_0 *y[R]/K_R *y[A] + Table->Nu_C_0*y[RA] -Table->Chi_C_0* y[RA]/K_R *y[A] +;
+    dydt[A]  = -Table->Alpha_C_0 *y[R]/K_R *y[A] + Table->Nu_C_0*y[RA] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y[ARA];
 
-    dydt[RA] = -Table->Nu_C_0*y[RA] + Table->Alpha_C_0 *y_R/K_R *y[A] -Table->Chi_C_0* y[RA]/K_R *y[A] ;
+    dydt[RA] = -Table->Nu_C_0*y[RA] + Table->Alpha_C_0 *y_R/K_R *y[A] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y[ARA];
 
-    dydt[ARA] = Table->Chi_C_0* y[RA]/K_R * y[A] - Table->Eta_C_0 *y[ARA];
+    dydt[ARA] = Table->Chi_C_0* y[RA]/K_R * y[A] -Table->Eta_C_0 *y[ARA];
   }
 
   if(Table->No_of_CELLS > 1) { 
