@@ -344,6 +344,39 @@ The model File: [`ODE_sys_DIFFUSION_HII_AC_2D.c`](https://github.com/vankampen92
 ```
 
 ### 2D resource-consumer feeding dynamics with formation of handling consumers
+(MODEL=DIFFUSION_HII_1D)
+
+The model File: [`ODE_sys_DIFFUSION_HII_1D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_HII_1D.c). This system isolates the feeding dynamics of a consumer population with Holling Type II functional response.  The dynamics of the handling predator complexes `y[RA]` can be derived through the constraint: 
+
+```c
+   y[A] + y[RA]  = A_0. 
+```
+where `A_0` represents the total number of consumers, which is a constant of the dynamics. Only the relevant lines representing the ODE system are shown:
+
+ ```c
+
+  A_0 = (double)Table->A_0; 
+  K_R = (double)Table->K_R; 
+
+  for (j=0; j<Table->No_of_CELLS; j++) {
+    A    = j*Table->LOCAL_STATE_VARIABLES + Table->A;
+
+    dydt[A]  = -Table->Alpha_C_0 *y_R/K_R *y[A] + Table->Nu_C_0*(A_0 - y[A]);
+
+  }
+
+  if(Table->No_of_CELLS > 1) { 
+    n= 0; 
+    for (j=0; j<Table->No_of_CELLS; j++) { 
+      for(i=0; i<Table->LOCAL_STATE_VARIABLES; i++) { 
+	dydt[n] += In_Mu(Table, n, i, j, y) - Out_Mu_Per_Capita(Table, i, j) * y[n];;
+	n++;
+      }
+    }
+  }  
+```
+
+### 2D resource-consumer feeding dynamics with formation of handling consumers
 (MODEL=DIFFUSION_HII_2D)
 
 The model File: [`ODE_sys_DIFFUSION_HII_2D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_HII_2D.c). This system isolates the feeding dynamics of a consumer population with Holling Type II functional response.  Only the relevant lines representing the ODE system are shown:
@@ -377,20 +410,27 @@ The model File: [`ODE_sys_DIFFUSION_HII_2D.c`](https://github.com/vankampen92/PR
 The model File: [`ODE_sys_DIFFUSION_BD_2D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_BD_2D.c). This system isolates the feeding dynamics of a consumer population with Beddington-DeAngelis like functional response.  The dynamics of the interaction complexes `y[ARA]` can be derived through the constraint: 
 
 ```c
-   y[A] + y[RA] + 2*y[ARA] = A_0. 
+   y[A] + y[RA] + 2*y[ARA] = A_0
+    
+   y[ARA] = 0.5*(A_0 - y[A] - y[RA])  
 ```
 where `A_0` represents the total number of consumers, which is a constant of the dynamics. Only the relevant lines representing the ODE system are shown:
 
  ```c
+
+  A_0 = (double)Table->A_0;
   K_R = (double)Table->K_R; 
+  
 
   for (j=0; j<Table->No_of_CELLS; j++) {
     A    = j*Table->LOCAL_STATE_VARIABLES + Table->A;
     RA   = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
-    
-    dydt[A]  = -Table->Alpha_C_0 *y_R/K_R *y[A] + Table->Nu_C_0*y[RA] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y[ARA];
+  
+    y_ARA = 0.5*(A_0 - y[A] - y[RA]); 
+  
+    dydt[A]  = -Table->Alpha_C_0 *y_R/K_R *y[A] + Table->Nu_C_0*y[RA] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y_ARA;
 
-    dydt[RA] = -Table->Nu_C_0*y[RA] + Table->Alpha_C_0 *y_R/K_R *y[A] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y[ARA];
+    dydt[RA] = -Table->Nu_C_0*y[RA] + Table->Alpha_C_0 *y_R/K_R *y[A] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y_ARA;
 
   }
 
@@ -404,10 +444,6 @@ where `A_0` represents the total number of consumers, which is a constant of the
     }
   }  
 ```
-
-
-
-
 
 ### 3D resource-consumer feeding dynamics with formation of handling consumers and consumer interaction
 (MODEL=DIFFUSION_BD_3D)
