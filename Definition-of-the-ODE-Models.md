@@ -374,7 +374,12 @@ The model File: [`ODE_sys_DIFFUSION_HII_2D.c`](https://github.com/vankampen92/PR
 ### 2D resource-consumer feeding dynamics with formation of handling consumers and consumer interaction
 (MODEL=DIFFUSION_BD_2D)
 
-The model File: [`ODE_sys_DIFFUSION_BD_2D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_BD_2D.c). This system isolates the feeding dynamics of a consumer population with Beddington-DeAngelis like functional response.  The dynamics of the interaction complexes `ARA` can be derived through the constraint: $n_A + n_{RA} + 2*n_{ARA} = n_A^0$. Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_BD_2D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_BD_2D.c). This system isolates the feeding dynamics of a consumer population with Beddington-DeAngelis like functional response.  The dynamics of the interaction complexes `y[ARA]` can be derived through the constraint: 
+
+```c
+   y[A] + y[RA] + 2*y[ARA] = A_0. 
+```
+where A_0 represent the total number of consumers, which the dynamics leave unchanged. Only the relevant lines representing the ODE system are shown:
 
  ```c
   K_R = (double)Table->K_R; 
@@ -383,7 +388,7 @@ The model File: [`ODE_sys_DIFFUSION_BD_2D.c`](https://github.com/vankampen92/PRO
     A    = j*Table->LOCAL_STATE_VARIABLES + Table->A;
     RA   = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
     
-    dydt[A]  = -Table->Alpha_C_0 *y[R]/K_R *y[A] + Table->Nu_C_0*y[RA] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y[ARA];
+    dydt[A]  = -Table->Alpha_C_0 *y_R/K_R *y[A] + Table->Nu_C_0*y[RA] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y[ARA];
 
     dydt[RA] = -Table->Nu_C_0*y[RA] + Table->Alpha_C_0 *y_R/K_R *y[A] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y[ARA];
 
