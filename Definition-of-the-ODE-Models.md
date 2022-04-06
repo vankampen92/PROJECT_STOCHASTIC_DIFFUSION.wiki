@@ -379,7 +379,7 @@ The model File: [`ODE_sys_DIFFUSION_BD_2D.c`](https://github.com/vankampen92/PRO
 ```c
    y[A] + y[RA] + 2*y[ARA] = A_0. 
 ```
-where A_0 represent the total number of consumers, which the dynamics leave unchanged. Only the relevant lines representing the ODE system are shown:
+where `A_0` represents the total number of consumers, which is a constant of the dynamics. Only the relevant lines representing the ODE system are shown:
 
  ```c
   K_R = (double)Table->K_R; 
