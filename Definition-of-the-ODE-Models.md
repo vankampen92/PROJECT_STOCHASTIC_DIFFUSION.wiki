@@ -343,7 +343,7 @@ The model File: [`ODE_sys_DIFFUSION_HII_AC_2D.c`](https://github.com/vankampen92
   }  
 ```
 
-### 2D resource-consumer feeding dynamics with formation of handling consumers
+### 1D resource-consumer feeding dynamics with formation of handling consumers
 (MODEL=DIFFUSION_HII_1D)
 
 The model File: [`ODE_sys_DIFFUSION_HII_1D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_HII_1D.c). This system isolates the feeding dynamics of a consumer population with Holling Type II functional response.  The dynamics of the handling predator complexes `y[RA]` can be derived through the constraint: 
