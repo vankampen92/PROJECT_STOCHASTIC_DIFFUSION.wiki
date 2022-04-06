@@ -317,7 +317,7 @@ The model File: [`ODE_sys_DIFFUSION_1RnC_E.c`](https://github.com/vankampen92/PR
 ### 2D resource-consumer feeding dynamics with formation of handling consumers
 (MODEL=DIFFUSION_HII_AC_2D)
 
-The model File: [`ODE_sys_DIFFUSION_HII_AC_2D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_HII_AC_2D.c). This system isolates the feeding dynamics of a consumer population with Holling Type II functional response, but keeps an equation for accumulation of feeding events. Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_HII_AC_2D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_HII_AC_2D.c). This system isolates the feeding dynamics of a consumer population with Holling Type II functional response, but keeps an equation that tracks the total amount of resources depleted/consumed by predators (at constant resource density `y_R/K_R`). Only the relevant lines representing the ODE system are shown:
 
  ```c
   K_R = (double)Table->K_R; 
