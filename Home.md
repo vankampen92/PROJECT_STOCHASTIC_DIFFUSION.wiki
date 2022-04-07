@@ -259,7 +259,7 @@ As you see, the rest of the code saves a table of parameters in LaTeX format and
                                                     Space->P_min->data, Space->No_of_PARAMETERS);
   /*  END : ------------------------------------------------------------------------*/
   /* BEGIN : Freeing All Memmory * * * * * * * * * * * * * * */
-  #if defined CPGPLOT_REPRESENTATION
+#if defined CPGPLOT_REPRESENTATION
   P_A_R_A_M_E_T_E_R___C_P_G_P_L_O_T___F_R_E_E( Table.CPG, SUB_OUTPUT_VARIABLES );
   P_A_R_A_M_E_T_E_R___C_P_G_P_L_O_T___F_R_E_E( Table.CPG_STO, SUB_OUTPUT_VARIABLES );
   cpgclos();
