@@ -321,6 +321,7 @@ The model File: [`ODE_sys_DIFFUSION_HII_AC_2D.c`](https://github.com/vankampen92
 
  ```c
   K_R = (double)Table->K_R; 
+  y_R = (double)Table->TOTAL_No_of_RESOURCES; 
 
   for (j=0; j<Table->No_of_CELLS; j++) {
     AC  = j*Table->LOCAL_STATE_VARIABLES + Table->AC;
@@ -355,6 +356,7 @@ where `A_0` represents the total number of consumers, which is a constant of the
 
  ```c
 
+  y_R = (double)Table->TOTAL_No_of_RESOURCES; 
   A_0 = (double)Table->TOTAL_No_of_CONSUMERS; 
   K_R = (double)Table->K_R; 
 
@@ -383,6 +385,7 @@ The model File: [`ODE_sys_DIFFUSION_HII_2D.c`](https://github.com/vankampen92/PR
 
  ```c
   K_R = (double)Table->K_R; 
+  y_R = (double)Table->TOTAL_No_of_RESOURCES; 
 
   for (j=0; j<Table->No_of_CELLS; j++) {
     A    = j*Table->LOCAL_STATE_VARIABLES + Table->A;
@@ -418,6 +421,7 @@ where `A_0` represents the total number of consumers, which is a constant of the
 
  ```c
 
+  y_R = (double)Table->TOTAL_No_of_RESOURCES; 
   A_0 = (double)Table->TOTAL_No_of_CONSUMERS;
   K_R = (double)Table->K_R; 
   
@@ -447,17 +451,18 @@ where `A_0` represents the total number of consumers, which is a constant of the
 ### 3D resource-consumer feeding dynamics with formation of handling consumers and consumer interaction
 (MODEL=DIFFUSION_BD_3D)
 
-The model File: [`ODE_sys_DIFFUSION_BD_3D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_BD_3D.c). This system isolates the feeding dynamics of a consumer population with Beddington-DeAngelis type of functional response.  Only the relevant lines representing the ODE system are shown:
+The model File: [`ODE_sys_DIFFUSION_BD_3D.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Definition_Numerical_Integration/ODE_Definitions/ODE_sys_DIFFUSION_BD_3D.c). This system isolates the feeding dynamics of a consumer population with Beddington-DeAngelis-like functional response.  Only the relevant lines representing the ODE system are shown:
 
  ```c
   K_R = (double)Table->K_R; 
+  y_R = (double)Table->TOTAL_No_of_RESOURCES; 
 
   for (j=0; j<Table->No_of_CELLS; j++) {
     A    = j*Table->LOCAL_STATE_VARIABLES + Table->A;
     RA   = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
     ARA  = j*Table->LOCAL_STATE_VARIABLES + Table->ARA;
 
-    dydt[A]  = -Table->Alpha_C_0 *y[R]/K_R *y[A] + Table->Nu_C_0*y[RA] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y[ARA];
+    dydt[A]  = -Table->Alpha_C_0 *y_R/K_R *y[A] + Table->Nu_C_0*y[RA] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y[ARA];
 
     dydt[RA] = -Table->Nu_C_0*y[RA] + Table->Alpha_C_0 *y_R/K_R *y[A] -Table->Chi_C_0* y[RA]/K_R *y[A] +Table->Eta_C_0 *y[ARA];
 
