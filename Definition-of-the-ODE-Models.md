@@ -327,7 +327,7 @@ The model File: [`ODE_sys_DIFFUSION_HII_AC_2D.c`](https://github.com/vankampen92
     AC  = j*Table->LOCAL_STATE_VARIABLES + Table->AC;
     A   = j*Table->LOCAL_STATE_VARIABLES + Table->A;
 
-    dydt[AC] = Table->Alpha_C_0 *y_R/K_R *y[A];                          \\ Rate of accumulation of feeding events 
+    dydt[AC] = Table->Alpha_C_0 *y_R/K_R *y[A];               \\ Rate of accumulation of feeding events 
  
     dydt[A]  = -Table->Alpha_C_0 *y_R/K_R *y[A] + Table->Nu_C_0*y[RA];   \\ Free predator temporal rate
 
