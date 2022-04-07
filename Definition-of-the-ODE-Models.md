@@ -355,7 +355,7 @@ where `A_0` represents the total number of consumers, which is a constant of the
 
  ```c
 
-  A_0 = (double)Table->A_0; 
+  A_0 = (double)Table->TOTAL_No_of_CONSUMERS; 
   K_R = (double)Table->K_R; 
 
   for (j=0; j<Table->No_of_CELLS; j++) {
@@ -418,10 +418,9 @@ where `A_0` represents the total number of consumers, which is a constant of the
 
  ```c
 
-  A_0 = (double)Table->A_0;
+  A_0 = (double)Table->TOTAL_No_of_CONSUMERS;
   K_R = (double)Table->K_R; 
   
-
   for (j=0; j<Table->No_of_CELLS; j++) {
     A    = j*Table->LOCAL_STATE_VARIABLES + Table->A;
     RA   = j*Table->LOCAL_STATE_VARIABLES + Table->RA;
