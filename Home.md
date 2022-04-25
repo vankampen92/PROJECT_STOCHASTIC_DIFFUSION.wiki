@@ -1,4 +1,4 @@
-The main objective of these Wiki pages is to give an overview of how my code is structured to address a common [problem](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/The-introduction-to-the-problem) in science. I will start with the description of the general structure of a typical main file. This will pave the way to introduce structures and functions in detail about the rest of the code.   
+The main objective of these Wiki pages is to give an overview of how my code is structured to address a common [problem](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/The-introduction-to-the-problem) in science. I will start with a description of the general structure of a typical main file. This will pave the way to introduce structures and functions in detail about the rest of the code.   
 
 Example of embedded equations:
 
@@ -6,7 +6,7 @@ Example of embedded equations:
 
 # Main code example (main.c)
 
-A main code example can be found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/main.c). Most main files are only slight variation of this. I will copy-paste lines of code and explain them line per line from the the beginning of the `main.c` file up to the end. Some hyper links will give more details on every aspect of the code. 
+The main code example can be found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/main.c). Most main files are an only slight variation of this. I will copy-paste lines of code and explain them line per line from the beginning of the `main.c` file up to the end. Some hyperlinks will give more details on every aspect of the code. 
 
 ```c
 #include <Include/MODEL.h>
@@ -14,8 +14,8 @@ A main code example can be found [here](https://github.com/vankampen92/PROJECT_S
 gsl_rng * r;
 ```
 The first three lines are explained in order:
-* MODEL.h is super header file of the project.  It contains the definitions of all project structures and `#define` variables. 
-* global.h defines global variables, this is, all model parameters able to be command line arguments. 
+* MODEL.h is the super header file of the project.  It contains the definitions of all project structures and `#define` variables. 
+* global.h defines global variables, this is, all model parameters able to be command-line arguments. 
 * `gsl_rng * r` is a pointer to a GSL native structure (of `gsl_rng` type) used in the generation of random numbers.  
 
 There are usually comments (/* */) after (or sometimes before) these three code lines. These comments are used to give a short explanation of what the program is meant for, how to compile and link the code to generate the executable program (through calling a makefile), and examples of execution calls. After all that, you will invariably find the definition of a C main function in the standard way when command line arguments are required:
@@ -42,11 +42,11 @@ Most main functions rely on:
 
 The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls a whole bunch of project compilation/build parameters and, and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure. `P_ARG` is defined in the file global.h, and collects the pointer to the variable `Table` of type `Parameter_Table`. This pointer is then a global variable, which here will be only used by the `ArgumentControl(...)` function, but would be accessible by any function throughout the code.  
 
-After all that, it comes the inclusion of file (default.c), which assigns the default values for the variables of command line parameters. Those parameters not assigned at the command line will be left with these default values. 
+After all that, it comes the inclusion of file (default.c), which assigns the default values for the variables of command-line parameters. Those parameters not assigned at the command line will be left with these default values. 
 
-Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(argc,argv)`), which is done, of course, only in case there are parameters to read. When the main code read the string of command line parameters, this function assigns the values to the correct model parameters. In addition, a similar function (`argumentControl_fprintf(argc,argv)`), if called,  saves the current command line string you used to run the program for your records. 
+Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(argc,argv)`), which is done, of course, only in case there are parameters to read. When the main code read the string of command line parameters, this function assigns the values to the correct model parameters. In addition, a similar function (`argumentControl_fprintf(argc,argv)`), if called,  saves the current command-line string you used to run the program for your records. 
 
-Except in some rare cases, I use the prescription of one main file (`main.c`) per working sub-directory. A working sub-directory will contain files to be compiled, linked, and executed. In any such sub-directory where there is a main file, there will be always the following accompanying files: 
+Except in some rare cases, I use the prescription of one main file (`main.c`) per working sub-directory. A working sub-directory will contain files to be compiled, linked, and executed. In any such sub-directory where there is the main file, there will be always the following accompanying files: 
 
 - makefile
 - main.c
@@ -56,15 +56,15 @@ Except in some rare cases, I use the prescription of one main file (`main.c`) pe
 - default.c
 - report.c
 
-Some additional files may be also present, containing functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c. Of course, when you list all the files from a directory, apart from the files listed above, you usually see the executable file (or files), some output files (`"*.dat", "*.txt", "*.tex", "*.png", and "*.pdf"`), and sometimes object files (`"*.o"`). All object files are irrelevant, and, once the executable file has been built, can be deleted typing:
+Some additional files may be also present, containing functions that are directly called in the main code (in main.c), but are too long to be defined in the same main.c file, such as, for instance, MODEL.c. Of course, when you list all the files from a directory, apart from the files listed above, you usually see the executable file (or files), some output files (`"*.dat", "*.txt", "*.tex", "*.png", and "*.pdf"`), and sometimes object files (`"*.o"`). All object files are irrelevant, and, once the executable file has been built, can be deleted by typing:
 
 ```console
 dalonso@vankampen92:~$ make clean
 ```
 
-The reason for more than one executable file within the same directory is that the same code can be compiled in different ways by extensively using conditional compilation. This allows different models from a common family to be built, and requires to define environment variables, which specify which model and how a particular model should be compiled and built. All of them are defined in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Makefile) file.  
+The reason for more than one executable file within the same directory is that the same code can be compiled in different ways by extensively using conditional compilation. This allows different models from a common family to be built, and requires defining environment variables, which specify which model and how a particular model should be compiled and built. All of them are defined in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Makefile) file.  
 
-As mentioned, apart from `P_ARG`, there are other global variables defined in global.h, which may be used by any function, but, for a better organization of the code, I restrain myself from abusing of this possibility. As we will see, global variables will be only used by functions called at the beginning of code execution in the `main.c` file, intended to set up every single execution, as you see in the following code lines: 
+As mentioned, apart from `P_ARG`, there are other global variables defined in global.h, which may be used by any function, but, for a better organization of the code, I restrain myself from abusing this possibility. As we will see, global variables will be only used by functions called at the beginning of code execution in the `main.c` file, intended to set up every single execution, as you see in the following code lines: 
 
 ```c
 #include <include.Output_Variables.default.aux.c>
@@ -72,7 +72,7 @@ As mentioned, apart from `P_ARG`, there are other global variables defined in gl
   P_A_R_A_M_E_T_E_R___T_A_B_L_E___U_P_L_O_A_D( &Table, Index_Output_Variables );
   printf(" Parameter_Table structure has been correctly allocated and initiated\n");
 ```    
-The objective of these lines of code is setting up a whole code execution. In particular, global variables, which values have been assigned though a default call (see `#include "default.c"`) or through the command line (see [`argumentControl.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/argumentControl.c)), will be uploaded to `Table`, the main structure controlling code execution. If you look at the file [`include.Output_Variables.default.aux.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Output_Variables.default.aux.c), you will see there that certain definitions that are made depend on some variables whose value may have been changed by the command line call. Execution calls can be quite complex, for instance: 
+The objective of these lines of code is to set up the whole code execution. In particular, global variables, which values have been assigned through a default call (see `#include "default.c"`) or through the command line (see [`argumentControl.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/argumentControl.c)), will be uploaded to `Table`, the main structure controlling code execution. If you look at the file [`include.Output_Variables.default.aux.c`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Output_Variables.default.aux.c), you will see there that certain definitions that are made depend on some variables whose value may have been changed by the command line call. Execution calls can be quite complex, for instance: 
 
 ```console
 dalonso@vankampen92:~$  ./DIFFUSION -y0 0 -y2 1 -HS 1 -HM 100 -HX 10 -HY 10 -Hu 0.1 -n 2 -v0 0 -v1 60 -G0 1 -G1 2 -tn 50 -t0 0.0 -t1 50.0 -t4 0 -tR 10 -xn 0 -xN 1000 -HN 1000 -G2 1 -G3 0.0 -G4 50.0 -G5 1 -G6 0.0 -G7 6000.0
@@ -89,7 +89,7 @@ Identify, please, at least the following important directories:
 - [`./MODEL_CALCULATIONS`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS)
 - and several directories starting with [`./Definition_*`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master)
 
-Importantly, any included file starting with `include.*` will be found in the `./Include` sub-directory. These files do not include full independent functions, but only lines of code that are parsed at several points of the code. Most required libraries are compiled and built in different sub-directories of the `./Library` directory. Model variables change from model to model, so definitions and assignations are specifically made in `./Assing_Model_Variables` sub-directories for the different models considered. Finally, the execution of code to make different calculations, and make specific runs and simulations are made in `./MODEL_CALCULATIONS` sub-directories. 
+Importantly, any included file starting with `include.*` will be found in the `./Include` sub-directory. These files do not include full independent functions, but only lines of code that are parsed at several points of the code. Most required libraries are compiled and built in different sub-directories of the `./Library` directory. Model variables change from model to model, so definitions and assignations are specifically made in the `./Assing_Model_Variables` sub-directories for the different models considered. Finally, the execution of code to make different calculations, and make specific runs and simulations are made in the `./MODEL_CALCULATIONS` sub-directories. 
 
 After Table allocation and initialization, you find the following:
 
@@ -109,11 +109,11 @@ After Table allocation and initialization, you find the following:
   printf(" Parameter_Space structure has been correctly allocated and initiated\n");
 /*     E N D : ------------------------------------- */
 ```    
-Here the program reserve memory for another important structure, `Space` of type `Parameter_Space` and set it up. The `if` statement you find controls whether the program will reserve memory for the full model parameter space or not. It the latter case, the program will only reserve memory for a parameter subspace defined by the array `Index`.  Notice that `d`, `Index`, `Ranges`, and `Acc` are global arrays, containing global variables values assigned through either default files or input arguments. They are defined in [include.Parameter_Space.global.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Parameter_Space.global.h) and allocated in [include.Parameter_Space.default.aux.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Parameter_Space.default.aux.c) according to certain values that may have been changed by the command line call. In particular, the integer variable `No_of_PARAMETERS`, which may be changed through the command line argument (for instance, `-sP 4`), defines the dimension of parameter subspace. Let me pay attention to the line of code: 
+Here the program reserves memory for another important structure, `Space` of type `Parameter_Space` and sets it up. The `if` statement you find controls whether the program will reserve memory for the full model parameter space or not. In the latter case, the program will only reserve memory for a parameter subspace defined by the array `Index`.  Notice that `d`, `Index`, `Ranges`, and `Acc` are global arrays, containing global variables values assigned through either default files or input arguments. They are defined in [include.Parameter_Space.global.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Parameter_Space.global.h) and allocated in [include.Parameter_Space.default.aux.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/include.Parameter_Space.default.aux.c) according to certain values that may have been changed by the command line call. In particular, the integer variable `No_of_PARAMETERS`, which may be changed through the command line argument (for instance, `-sP 4`), defines the dimension of parameter subspace. Let me pay attention to the line of code: 
 ```c 
 Table.S = Space;
 ```
-This line emphasizes that `Table`, the structure of `Parameter_Table` type, is an umbrella for the rest of data structures. Table defines a series of pointers to several structures (see [MODEL_Parameter_Table_STRUCT_DEF.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/MODEL_Parameter_Table_STRUCT_DEF.h)). See an extract of this file below:
+This line emphasizes that `Table`, the structure of the `Parameter_Table` type, is an umbrella for the rest of the data structures. Table defines a series of pointers to several structures (see [MODEL_Parameter_Table_STRUCT_DEF.h](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include/MODEL_Parameter_Table_STRUCT_DEF.h)). See an extract of this file below:
 ```c
   /* * * Time_Control amd Time Dependence Control * * * */
   Trend_Control * Tr;
@@ -147,9 +147,9 @@ As you see, `Table` defines members pointing to the following important structur
 - `* S`, a pointer to a structure of `Parameter_Space` type
 - `* CPG`, a pointer to a structure of `Parameter_CPGPLOT` type
 - `* CPG_STO`, a pointer to a structure of `Parameter_CPGPLOT` type
-- `* Patch_System`, a pointer to a structure of `Community` type
+- `* Patch_System`, a pointer to a structure of the `Community` type
 
-All these structures are defined in the [`./Include`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include) directory. See files of the form `MODEL_[Name_of_Structure_Type]_STRUCT_DEF.h`. Notice the conditional inclusion of pointers to CPGPLOT respresentation related structures (`CPG` and `CPG_STO`). Variables shared by `Table` structures and each of these structures are defined through the corresponding `#include <include.*.global.h>` code lines. These lines will be also parsed (through `#include <include.*.global.h>`) in the very definition ot each of the structures. Understanding how the structure `Table` is allocated and initialized at the beginning of any run, and how the command line can control this, along with all the structures we listed above, which Table points to, is extremely important. A detailed description of the structure `Parameter_Table` is found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Parameter-Table-Structure). All over my code, a pointer to `Table` will be the generic way to exchange information between functions. 
+All these structures are defined in the [`./Include`](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/Include) directory. See files of the form `MODEL_[Name_of_Structure_Type]_STRUCT_DEF.h`. Notice the conditional inclusion of pointers to CPGPLOT representation-related structures (`CPG` and `CPG_STO`). Variables shared by `Table` structures and each of these structures are defined through the corresponding `#include <include.*.global.h>` code lines. These lines will be also parsed (through `#include <include.*.global.h>`) in the very definition of each of the structures. Understanding how the structure `Table` is allocated and initialized at the beginning of any run, and how the command line can control this, along with all the structures we listed above, which Table points to, is extremely important. A detailed description of the structure `Parameter_Table` is found [here](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/Parameter-Table-Structure). All over my code, a pointer to `Table` will be the generic way to exchange information between functions. 
 
 Next in the [main code](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/main.c) you will find:
 ```c
@@ -164,11 +164,11 @@ Next in the [main code](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUS
   /*   END: Checking Random Number Generator Setup */
   #endif
 ```
-This parses a file ([gsl_random_number_Setup.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM/gsl_random_number_Setup.c)) that is not a function itself, but it is maintained in a different [directory](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM). This is intended to setup a GSL-based random generator. You also see conditional compilation here. If `VERBOSE` is defined, then extra information is printed out. This variable of environment is defined in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/makefile). See line:
+This parses a file ([gsl_random_number_Setup.c](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM/gsl_random_number_Setup.c)) that is not a function itself, but it is maintained in a different [directory](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/Library/GSL_RANDOM). This is intended to set up a GSL-based random generator. You also see conditional compilation here. If `VERBOSE` is defined, then extra information is printed out. This variable of the environment is defined in the [makefile](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/blob/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/makefile). See line:
 ```sh 
 V=VERBOSE ###################################### Possibilities: 'VERBOSE' / 'NON_VERBOSE'
 ```
-VERBOSE is then a variable of environment that will be passed as an option `-D${D}` to the compiler `gcc` at the compilation step. Several environment variables of this kind are defined in the makefile to control conditional compilation in this manner. 
+VERBOSE is then a variable of environment that will be passed as an option `-D${D}` to the compiler `GCC` at the compilation step. Several environment variables of this kind are defined in the makefile to control conditional compilation in this manner. 
 
 Reading on the [main code](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/tree/master/MODEL_CALCULATIONS/TEMPORAL_EVOLUTION/main.c), you will find a block of code devoted to setup and initialize the time control structure:
 ```c
@@ -224,7 +224,7 @@ The next block is concerned with setting up the graphical output. This is based 
 ```
 Again this is controlled by conditional compilation through the variable of environment `CPGPLOT_REPRESENTATION`. The generation of code that only calculates and saves results in files (without graphic output) is possible as long as `CPGPLOT_REPRESENTATION` is not defined. 
 
-So far we have prepared the code to do the job by allocating and initializing the `Table` structure and all the relevant structures `Table` points to. Now it comes the real job. In this case, the core and the aim of the main function we have discussed so far is to calculate the temporal evolution of a model both deterministically (by numerical integration) and stochastically (by using the Gillespie algorithm): 
+So far we have prepared the code to do the job by allocating and initializing the `Table` structure and all the relevant structures `Table` points to. Now comes the real job. In this case, the core and the aim of the main function we have discussed so far is to calculate the temporal evolution of a model both deterministically (by numerical integration) and stochastically (by using the Gillespie algorithm): 
 ```c
   /* Deterministic Time Dynamics                                       */
   M_O_D_E_L( &Table );
@@ -242,11 +242,11 @@ Different models are defined in this [directory](https://github.com/vankampen92/
 ```sh 
 MODEL=DIFFUSION_1R1C ######################################
 ```
-In this case, `DIFFUSION_1R1C` is a variable of environment that will be passed as a define option `-D${MODEL}` to the compiler `gcc` at the compilation step. Notice that when invoking the make file you can always change these definitions without explicitly modifying the makefile since it is the definition given at the command line the one that will prevail:
+In this case, `DIFFUSION_1R1C` is a variable of environment that will be passed as a defined option `-D${MODEL}` to the compiler `GCC` at the compilation step. Notice that when invoking the make file you can always change these definitions without explicitly modifying the makefile since it is the definition given at the command line the one that will prevail:
 ```console
 dalonso@vankampen92:~$  make MODEL=DIFFUSION V=NON_VERBOSE 
 ```
-As you see, the rest of the code saves a table of parameters in LaTeX format and de-allocates all memory in order just before the end of the program `printf("\nEnd of progam\n")` and `return (0)` statements: 
+As you see, the rest of the code saves a table of parameters in a LaTeX format and de-allocates all memory in order just before the end of the program `print("\nEnd of progam\n")` and `return (0)` statements: 
 ```c
   /* BEGIN : -------------------------------------------------------------------------
    */
