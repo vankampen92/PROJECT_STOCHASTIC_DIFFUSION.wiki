@@ -15,7 +15,7 @@ gsl_rng * r;
 ```
 The first three lines are explained in order:
 * MODEL.h is the super header file of the project.  It contains the definitions of all project structures and `#define` variables. 
-* global.h defines global variables, this is, all model parameters able to be command-line arguments. 
+* global.h defines global variables, this is, all model parameters able to be entered through command-line arguments. 
 * `gsl_rng * r` is a pointer to a GSL native structure (of `gsl_rng` type) used in the generation of random numbers.  
 
 There are usually comments (/* */) after (or sometimes before) these three code lines. These comments are used to give a short explanation of what the program is meant for, how to compile and link the code to generate the executable program (through calling a makefile), and examples of execution calls. After all that, you will invariably find the definition of a C main function in the standard way when command line arguments are required:
