@@ -1,4 +1,4 @@
-The main objective of these Wiki pages is to give a humble overview of how my code is structured to address a common [problem](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/The-introduction-to-the-problem) in science. I will start with a description of the general structure of a typical main file. This will pave the way to introduce structures and functions in detail about the rest of the code.   
+The main objective of these Wiki pages is to give a humble overview of how my code is structured. The main goal of this project is to address a common [problem](https://github.com/vankampen92/PROJECT_STOCHASTIC_DIFFUSION/wiki/The-introduction-to-the-problem) in science. I will start with a description of the general structure of a typical main file. This will pave the way to introduce structures and functions in detail about the rest of the code.   
 
 Example of embedded equations (work in progress: translate all the mathematical equations in this wiki into LaTeX using embeded equations!!!):
 
