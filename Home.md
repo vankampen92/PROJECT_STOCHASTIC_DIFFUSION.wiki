@@ -22,7 +22,7 @@ The first three lines are explained in order:
 * global.h defines global variables, this is, all model parameters able to be entered through command-line arguments. 
 * `gsl_rng * r` is a pointer to a GSL native structure (of `gsl_rng` type) used in the generation of random numbers.  
 
-There are usually comments (/* */) after (or sometimes before) these three code lines. These comments are used to give a short explanation of what the program is meant for, how to compile and link the code to generate the executable program (through calling a makefile), and examples of execution calls. After all that, you will invariably find the definition of a C main function in the standard way when command line arguments are required:
+There are usually comments (/* */) after (or sometimes before) these three code lines. These comments are used to give a short explanation of what a particular main program is meant for, how to compile and link the code and generate the executable program through a make call (the corresponding makefile is the same directory where them main lies), and, also, examples of execution calls. After all that, you will invariably find the definition of a C main function in the standard way (when command line arguments are required):
 
 ```c
 int main(int argc, char **argv)
@@ -44,11 +44,11 @@ Most main functions rely on:
 * Time, a structure of Time_Control type. 
 * Time_Dependence, a structure of Time_Dependence_Control type. 
 
-The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls a whole bunch of project compilation/build parameters and, and includes in turn other files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure. `P_ARG` is defined in the file global.h, and collects the pointer to the variable `Table` of type `Parameter_Table`. This pointer is then a global variable, which here will be only used by the `ArgumentControl(...)` function, but would be accessible by any function throughout the code.  
+The definition of these structures is given in the super-super-header file, MODEL.h. I have labeled it "super-super-header" because MODEL.h controls a whole bunch of project compilation/build parameters and, and includes in turn other header files, which in turn include other files. In particular, for example, MODEL.h includes MODEL_Parameter_Table_STRUCT_DEF.h, where the definition of this new `Parameter_Table` type is given as a C typical structure. `P_ARG` is defined in the file global.h, and collects the pointer to the variable `Table` of type `Parameter_Table`. This pointer is then a global variable, which here will be only used by the `ArgumentControl(...)` function, but would be accessible by any function throughout the code.  
 
 After all that, it comes the inclusion of file (default.c), which assigns the default values for the variables of command-line parameters. Those parameters not assigned at the command line will be left with these default values. 
 
-Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(argc,argv)`), which is done, of course, only in case there are parameters to read. When the main code read the string of command line parameters, this function assigns the values to the correct model parameters. In addition, a similar function (`argumentControl_fprintf(argc,argv)`), if called,  saves the current command-line string you used to run the program for your records. 
+Then, there is the conditional call to the function that reads parameters from the command line (`ArgumentControl(argc,argv)`), which is done, of course, only in case there are parameters to read. When the main code reads the string of command line parameters, this function assigns the values to the correct model parameters. In addition, a similar function (`argumentControl_fprintf(argc,argv)`), if called,  saves the current command-line string you used to run the program for your records. 
 
 Except in some rare cases, I use the prescription of one main file (`main.c`) per working sub-directory. A working sub-directory will contain files to be compiled, linked, and executed. In any such sub-directory where there is the main file, there will be always the following accompanying files: 
 
